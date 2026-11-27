@@ -65,6 +65,15 @@ function y() {
     command rm -f -- "$tmp"
 }
 
+# Neovide: detach so the shell stays usable; silence normal startup noise.
+function nv() {
+    if (( ! $+commands[neovide] )); then
+        print -u2 "nv: neovide is not installed (sudo pacman -S neovide)"
+        return 127
+    fi
+    command neovide --fork "${@:-.}" >/dev/null 2>&1
+}
+
 
 # Sorin-inspired two-line prompt: framed identity/path with compact Git state.
 if (( $+commands[starship] )); then
@@ -92,3 +101,7 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 export COMMAND_CODE_API_KEY=''
 export LOCAL_NOTEBOOK_DEV=1
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/eurekaimer/.local/bin:$PATH"
