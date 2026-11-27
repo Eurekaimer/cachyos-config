@@ -48,3 +48,7 @@
     hotkey-overlay {
        skip-at-startup
     }
+
+    overview {
+        backdrop-color "#000000"
+    }

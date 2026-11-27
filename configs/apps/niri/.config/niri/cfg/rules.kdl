@@ -1,5 +1,5 @@
     window-rule {
-        geometry-corner-radius 20 // Set every window radius to 20
+        geometry-corner-radius 0 // Square windows: no rounded corners.
         clip-to-geometry true
         draw-border-with-background false
         // Let stacked columns shrink below client size hints so every border stays visible.
@@ -41,7 +41,23 @@
         default-window-height { fixed 920; }
     }
 
+    // 保留 FLOWERS 的原生窗口尺寸；强制拉伸会让游戏的点击坐标错位。
+    window-rule {
+        match app-id=r#"^flowers_chs\.exe$"#
+        open-floating true
+    }
+
+    // Blurred overview backdrop. swaybg's namespace is "wallpaper"; accept
+    // "swaybg" too so a namespace change cannot cover the normal wallpaper.
     layer-rule {
-        match namespace="^noctalia-wallpaper*"
+        match namespace=r#"^(wallpaper|swaybg)$"#
         place-within-backdrop true
+    }
+
+    // Neovide: same square, clipped surface as kitty.
+    window-rule {
+        match app-id=r#"^neovide$"#
+        geometry-corner-radius 0
+        clip-to-geometry true
+        opacity 0.98
     }

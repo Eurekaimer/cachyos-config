@@ -1,17 +1,10 @@
     layout {
-        gaps 16 // Gap between windows
+        // No gaps: adjacent windows are separated by their 2px borders.
+        gaps 0
         center-focused-column "never" // Don’t auto-center focused column
 
-        // Draw only the outer focus ring; never paint its color under the client.
-        focus-ring {
-            on
-            width 2
-            active-color "#89b4fa"
-            inactive-color "#00000000"
-        }
-        border {
-            off
-        }
+        // Focus ring and border live in cfg/wallpaper-colors.kdl: their colors follow
+        // the wallpaper, and the border is what separates flush windows.
 
         background-color "transparent" // Let Noctalia show the wallpaper behind the overview.
 
