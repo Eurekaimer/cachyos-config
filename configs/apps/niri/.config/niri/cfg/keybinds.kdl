@@ -15,7 +15,7 @@ binds {
     Mod+Space                           repeat=false hotkey-overlay-title="打开应用启动器：Noctalia" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+R                               hotkey-overlay-title="切换中文输入法：Fcitx5" { spawn "fcitx5-remote" "-t"; }
     Mod+Shift+R repeat=false hotkey-overlay-title="切换中英/日英输入模式" { spawn "/home/eurekaimer/.local/bin/fcitx5-toggle-japanese"; }
-    Mod+B                               hotkey-overlay-title="打开 VS Code" { spawn "code"; }
+    Mod+B                               repeat=false hotkey-overlay-title="打开浏览器：Zen" { spawn "zen-browser"; }
     // Run the cwd-aware wrapper, then keep an interactive shell in that directory.
     Mod+Y                               hotkey-overlay-title="打开 Yazi 文件管理器" { spawn "kitty" "zsh" "-ic" "y; exec zsh -i"; }
     Mod+Shift+L                         hotkey-overlay-title="锁定屏幕" { spawn "noctalia" "msg" "session" "lock"; }

@@ -133,8 +133,15 @@ for line in sys.stdin:
         section = line.rstrip()
     if section.startswith("[org/gnome/portal/filechooser/"):
         continue
-    if section == "[org/gnome/gthumb/browser]" and line.startswith(
-        ("startup-current-file=", "startup-location=")
+    # gthumb records the last opened file and folder under both its browser
+    # and its top-level section; both are runtime paths, not settings.
+    if section.startswith("[org/gnome/gthumb") and line.startswith(
+        (
+            "startup-current-file=",
+            "startup-location=",
+            "session-current-file=",
+            "session-location=",
+        )
     ):
         continue
     sys.stdout.write(line)

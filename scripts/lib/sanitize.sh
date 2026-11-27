@@ -16,6 +16,12 @@ sanitize_runtime_state() {
     rm -rf -- "$root/.config/mpv/cache"
     rm -f -- "$root/.config/mpv/memo-history.log"
 
+    # fcitx5 regenerates its keyboard-layout catalogue on every start, with the
+    # layout descriptions written in the session's current locale ("键盘 - BQN"
+    # versus "Keyboard - BQN"), so the file churns on its own and carries no
+    # setting. It was the only reason `--check` reported drift after a restart.
+    rm -f -- "$root/.config/fcitx5/conf/cached_layouts"
+
     # KOReader runtime state: reading history, caches and per-book databases.
     rm -rf -- "$root/.config/koreader/cache"
     rm -rf -- "$root/.config/koreader/data"
@@ -36,7 +42,9 @@ sanitize_runtime_state() {
         ! -name vimkeys.koplugin -exec rm -rf -- {} + 2>/dev/null || true
     find "$root/.config/koreader/scripts" "$root/.config/koreader/styletweaks" \
         -mindepth 1 -delete 2>/dev/null || true
-    find "$root/.config/koreader/settings" -maxdepth 1 -name '*.sqlite3' -delete 2>/dev/null || true
+    # `*.sqlite3*` also covers migration backups (`.sqlite3.bkp.<date>`) and
+    # WAL/SHM sidecars; a bare `*.sqlite3` left a 0-byte backup in the snapshot.
+    find "$root/.config/koreader/settings" -maxdepth 1 -name '*.sqlite3*' -delete 2>/dev/null || true
     find "$root/.config/koreader" -type f \
         \( -name '*.old' -o -name '*.bak-*' \) -delete 2>/dev/null || true
 

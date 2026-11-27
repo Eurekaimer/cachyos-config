@@ -321,6 +321,9 @@ return {
     ["default_highlight_action"] = "ask",
     ["dev_no_c_blitter"] = false,
     ["device_id"] = "127BBF6FE1E44EAAB13AFEDC6DE234D0",
+    ["device_status_battery_interval_minutes"] = 10,
+    ["device_status_battery_threshold"] = 20,
+    ["device_status_battery_threshold_high"] = 100,
     ["device_status_memory_interval_minutes"] = 5,
     ["device_status_memory_threshold"] = 100,
     ["dict_presets"] = {},
@@ -439,10 +442,10 @@ return {
     ["readtimer"] = {},
     ["scroll_method"] = "classic",
     ["sdl_window"] = {
-        ["height"] = 2112,
+        ["height"] = 1168,
         ["left"] = 0,
         ["top"] = 0,
-        ["width"] = 1884,
+        ["width"] = 936,
     },
     ["show_filter"] = {},
     ["statistics"] = {

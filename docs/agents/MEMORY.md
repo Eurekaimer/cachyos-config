@@ -116,6 +116,88 @@ open gaps live in `TASKS.md`.
   committed. A server-side NTQQ deployment is outside this repository's
   recovery scope.
 
+## This machine — `komarilover`
+
+The snapshot is captured on this laptop, and live state drifts away from it
+between captures. These are the facts that cost time on 2026-11-27; confirm them
+before deploying snapshot files by hand.
+
+- **One output.** `eDP-1` 1920x1200 at scale 1.0 (Chimei Innolux 0x162B, chassis
+  laptop). `settings.toml` can still carry `[wallpaper.monitors.DP-3]` from an
+  earlier capture; that output does not exist here and needs no action.
+- **Versions observed 2026-11-27:** niri 26.04, `noctalia v5.6.0
+  (5.6.0-1-dirty)`, kitty 0.51.0, yazi 26.9.1, nvim v0.12.6. This shell rewrites
+  `settings.toml` to `config_version = 20` and adds a
+  `lockscreen-login-box@eDP-1` widget on start, so a snapshot without that
+  widget restores fine and then grows it — not a failed restore.
+- **The wallpaper is cycled by hand, not pinned.** Snapshots name whatever was
+  live when they were captured (`project_mifeng.png`, `rina.jpg`); this machine
+  moved through `car_girl.jpg` and `yuri_photo.jpg` inside one session. Never
+  hardcode a wallpaper path, and never assume a captured palette is current.
+- **`swaybg` and `neovide` are not installed.** The watcher warns
+  `swaybg is missing` and the overview backdrop stays the black from
+  `cfg/misc.kdl`; `.zshrc`'s `nv` prints a hint and returns 127. Both are
+  expected here, not regressions.
+- **`cachyos-iw-set-regdomain.service` fails only when `zone.tab` is absent.**
+  It died on 2026-11-23 with `/usr/share/zoneinfo/zone.tab: No such file`,
+  because `tzdata` did not have the file on disk at that moment; `Asia/Shanghai`
+  resolves to `CN` today and the unit is `static` (triggered by a `.path` unit
+  on timezone change, never enabled by hand). Clear it with
+  `sudo systemctl start cachyos-iw-set-regdomain.service`, which also writes
+  `/etc/iw-regdomain`.
+- **noctalia's `[weather]` `download failed … curl=28` lines are network
+  noise.** `api.open-meteo.com` answers `200` in under 2 s once the campus
+  network is authenticated, and the warnings stop on their own. Do not disable
+  `[weather]` to silence them.
+
+### Generated colour files: regenerate, never copy
+
+`~/.config/niri/cfg/wallpaper-colors.kdl`,
+`~/.config/kitty/wallpaper-colors.conf` and `~/.config/yazi/theme.toml` are
+output of `~/.local/bin/niri-wallpaper-sync`, which derives a Material You
+palette from the live wallpaper via
+`noctalia theme <path> --dark --scheme m3-tonal-spot`.
+
+- Copying the snapshot's copies leaves every border, terminal colour and yazi
+  highlight on another wallpaper's palette — observed as `#bec2ff` (rina.jpg)
+  rendered while `car_girl.jpg` was live.
+- Deploy by running the script instead: `niri-wallpaper-sync --check` once, or
+  `--watch` (already in `cfg/autostart.kdl`; `flock` makes a second instance
+  exit silently). It reloads niri itself and sends `SIGUSR1` to kitty, and
+  reacts to `settings.toml` writes through inotify, so a wallpaper change
+  re-colours the session without a restart.
+- Prove it with pixels, not with the file: the focused border is two 2px lines
+  of `active-color` at the window edges (`grim` + a hex histogram); a matching
+  `.kdl` alone does not prove niri reloaded.
+- These three files therefore diverge from the committed snapshot by design and
+  agree again only after `capture.sh`.
+
+### Deploying snapshot files onto this machine
+
+- **Three-way merge, do not overwrite.** Compare live against the *previous*
+  commit (`git show <base>:<path>`), not against `HEAD`: where live still equals
+  the base, copy `HEAD`; where it differs, merge (`git merge-file -p live base
+  new`) so local choices survive. Drift this protected on 2026-11-27:
+  `mimeapps.list` (live maps PE/exe to `cafestella-cn.desktop` and drops the
+  readest handlers, the snapshot says `wine.desktop` plus readest),
+  `.omp/agent/config.yml` (live has no `modelRoles.default`),
+  `koreader/settings/battery_stats.lua` (live held real telemetry, the snapshot
+  zeros — copying it destroyed that data).
+- **`~/.config/noctalia` and `~/.local/state/noctalia` share a basename.**
+  `cp -a` both into one directory and they merge into a single unusable backup;
+  back them up under separate parents (`backup/home/config/` and
+  `backup/home/local-state/`).
+- **`Projects/ASS/config/ani.v2.json` is not the container's config.** The
+  `ani-rss` container mounts `Projects/ASS/data/ani-rss` at `/config` (currently
+  the two-byte `[]`), and nothing mounts `Projects/ASS/config/`. Syncing the
+  manifest path is a file copy with no runtime effect; only `data/ani-rss/`
+  needs the container stopped first.
+- **Reloading kitty from an agent shell.** `pkill -USR1 -x kitty` is the
+  documented path, but when the calling shell's own terminal is that kitty the
+  signal is refused ("refusing to signal the shell process"). Appending to
+  `~/.config/kitty/kitty.conf` (`: >> file`) leaves content untouched and wakes
+  `kitten __watch_conf__`, which reloads every window.
+
 ## Per-application configuration notes
 
 Everything below lives under `configs/apps/<app>/`, mirroring paths relative to
@@ -194,5 +276,12 @@ means upstream code that must stay untouched.
   would let a Chrome profile back into `configs/`. A package name appearing in
   general-purpose statistics tooling is likewise not a runtime dependency, so
   neither is removed just because the browser is no longer installed.
+- **Capture prunes by pattern, so a near-miss filename ships.** The koreader
+  rule matched `*.sqlite3` only and let `statistics.sqlite3.bkp.0-to-20221111`
+  through; it now matches `*.sqlite3*`. The dconf filter skipped gthumb's
+  `startup-*` keys in `[org/gnome/gthumb/browser]` only, while the same runtime
+  paths appear as `session-*` in `[org/gnome/gthumb]`; it now covers every
+  `[org/gnome/gthumb…]` section and both key families. Extend the pattern, not
+  the allowlist, when a new runtime file appears.
 - **Sudo may be unavailable to an agent.** `ensure_sudo` warns instead of
   hanging; unattended runs need a temporary NOPASSWD entry, removed afterwards.
