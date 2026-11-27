@@ -2,3 +2,4 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
     spawn-at-startup "fcitx5" "-d"
+    spawn-at-startup "~/.local/bin/niri-wallpaper-sync" "--watch"
