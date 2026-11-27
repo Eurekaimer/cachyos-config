@@ -1,7 +1,7 @@
 [bar.main]
 position = "top"
 # Compact bar with normally proportioned sans-serif text.
-thickness = 44
+thickness = 46
 radius = 0
 enabled = true
 # Overlay auto-hide bar: no reserved exclusive zone, revealed from the top edge.
@@ -13,14 +13,14 @@ background_opacity = 0.0
 shadow = false
 compositor_blur = false
 border_width = 0.0
-# Flush to the screen; the Powerline joins need zero gap between groups.
+# Flush to the screen; one merged band, no Powerline joins.
 margin_ends = 0
 margin_edge = 0
 padding = 0
-widget_spacing = 0
-# Larger icons without larger text: 14px × 1.2 × 1.0 ≈ 16.8px.
-scale = 1.2
-font_scale = 1.0
+widget_spacing = 6
+# Round pill, roomier text: 14px × 1.35 icon scale, 1.15× font.
+scale = 1.35
+font_scale = 1.15
 font_family = "Noto Sans"
 font_weight = 400
 color = "on_surface_variant"
@@ -30,107 +30,25 @@ capsule = false
 capsule_thickness = 1.0
 capsule_padding = 6
 capsule_opacity = 1.0
-start = ["group:time-band", "time-join", "group:left-band", "left-tip"]
-center = ["group:center-band"]
-end = ["right-tip", "group:right-band", "controls-join", "group:controls-band"]
-
-[[bar.main.capsule_group]]
-id = "time-band"
-members = ["launcher", "clock"]
-fill = "primary_container"
-foreground = "on_primary_container"
-radius = 0.0
-padding = 8.0
-widget_spacing = 6
-
-[[bar.main.capsule_group]]
-id = "left-band"
-members = ["cpu-usage", "cpu-temperature", "memory-usage", "disk-free"]
-fill = "surface_container_high"
-foreground = "on_surface"
-radius = 0.0
-padding = 6.0
-widget_spacing = 6
-opacity = 1.0
-
-[[bar.main.capsule_group]]
-id = "center-band"
-members = ["workspaces", "audio-visualizer"]
-fill = "secondary_container"
-foreground = "on_secondary_container"
-radius = 22.0
-padding = 12.0
-widget_spacing = 6
-opacity = 1.0
-
-[[bar.main.capsule_group]]
-id = "right-band"
-members = ["taskbar", "tray", "notifications", "battery", "volume", "bluetooth", "brightness"]
-fill = "surface_container_high"
-foreground = "on_surface"
-radius = 0.0
-padding = 6.0
-widget_spacing = 6
-opacity = 1.0
-
-[[bar.main.capsule_group]]
-id = "controls-band"
-members = ["control-center", "wallpaper"]
-fill = "tertiary_container"
-foreground = "on_tertiary_container"
-radius = 0.0
-padding = 8.0
-widget_spacing = 6
-
-[widget.left-tip]
-type = "custom_button"
-glyph = ""
-label = ""
-font_family = "Monaspace Neon"
-font_scale = 2.2
-color = "surface_container_high"
-interactive = false
-
-[widget.right-tip]
-type = "custom_button"
-glyph = ""
-label = ""
-font_family = "Monaspace Neon"
-font_scale = 2.2
-color = "surface_container_high"
-interactive = false
-
-[widget.time-join]
-type = "custom_button"
-glyph = ""
-label = ""
-font_family = "Monaspace Neon"
-font_scale = 2.2
-color = "primary_container"
-capsule = true
-capsule_fill = "surface_container_high"
-capsule_radius = 0.0
-capsule_padding = 0
-interactive = false
-
-[widget.controls-join]
-type = "custom_button"
-glyph = ""
-label = ""
-font_family = "Monaspace Neon"
-font_scale = 2.2
-color = "tertiary_container"
-capsule = true
-capsule_fill = "surface_container_high"
-capsule_radius = 0.0
-capsule_padding = 0
-interactive = false
+start = []
+center = ["group:main-band"]
+end = []
 
 [bar.main.dead_zone.actions]
 right = "panel-toggle control-center home"
 middle = "none"
 scroll_up = "none"
 scroll_down = "none"
+
+[[bar.main.capsule_group]]
+id = "main-band"
+members = ["launcher", "workspaces", "taskbar", "clock", "cpu-usage", "cpu-temperature", "memory-usage", "disk-free", "audio-visualizer", "tray", "notifications", "volume", "bluetooth", "brightness", "battery", "control-center", "wallpaper"]
+fill = "surface_container_high"
+foreground = "on_surface"
+radius = 20.0
+padding = 12.0
+widget_spacing = 6
+opacity = 1.0
 
 [widget.launcher]
 type = "launcher"
@@ -191,10 +109,14 @@ occupied_color = "secondary"
 empty_color = "secondary"
 font_weight = 500
 
+# Mirrored bars in the middle of the band: symmetric, and always drawn so the
+# band keeps its width (and the centre stays the centre) when nothing plays.
 [widget.audio-visualizer]
 type = "audio_visualizer"
-width = 96
-show_when_idle = false
+width = 160
+bands = 48
+mirrored = true
+show_when_idle = true
 color_1 = "primary"
 color_2 = "primary"
 
