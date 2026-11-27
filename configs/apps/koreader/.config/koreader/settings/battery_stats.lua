@@ -6,7 +6,7 @@ return {
     },
     ["awake_state"] = {
         ["percentage"] = 0,
-        ["timestamp"] = 10292558536,
+        ["timestamp"] = 13428121553,
     },
     ["charging"] = {
         ["percentage"] = 0,
@@ -14,7 +14,7 @@ return {
     },
     ["charging_state"] = {
         ["percentage"] = 0,
-        ["timestamp"] = 10292558804,
+        ["timestamp"] = 13428121624,
     },
     ["discharging"] = {
         ["percentage"] = 0,

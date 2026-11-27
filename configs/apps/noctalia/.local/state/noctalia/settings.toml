@@ -4,10 +4,10 @@ config_version = 20
 ui_scale = 1.2500000111758709
 
 [bar.main]
-auto_hide = true
-layer = "overlay"
+auto_hide = false
 reserve_space = false
-thickness = 43
+smart_auto_hide = true
+thickness = 46
 
 [control_center]
 sidebar = "full"
@@ -70,6 +70,7 @@ screen_time_enabled = true
     transparency_mode = "glass"
 
     [shell.screenshot]
+    confirm_region = true
     remember_last_region = true
 
 [theme]
@@ -81,10 +82,10 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
 [wallpaper.default]
-path = "/home/eurekaimer/Pictures/Wallpapers/yuri_photo.jpg"
+path = "/home/eurekaimer/Pictures/Wallpapers/rina.jpg"
 
 [wallpaper.last]
-path = "/home/eurekaimer/Pictures/Wallpapers/yuri_photo.jpg"
+path = "/home/eurekaimer/Pictures/Wallpapers/rina.jpg"
 
 [wallpaper.monitors.DP-3]
-path = "/home/eurekaimer/Pictures/Wallpapers/yuri_photo.jpg"
+path = "/home/eurekaimer/Pictures/Wallpapers/rina.jpg"

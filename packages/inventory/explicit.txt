@@ -169,6 +169,7 @@ qt5-wayland
 qt6-3d
 qt6-5compat
 qt6-speech
+r
 realtime-privileges
 rebuild-detector
 reflector
@@ -209,6 +210,7 @@ unzip
 usb_modeswitch
 usbutils
 uv
+valgrind
 virt-manager
 virt-viewer
 virtio-win
