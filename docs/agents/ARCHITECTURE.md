@@ -34,7 +34,8 @@ scripts/
   install-packages.sh
   sync-sddm-theme.sh, post-restore-tweaks.sh
   audit.sh
-  lib/{common,restore,profile,sanitize,proxy}.sh
+  lib/{common,module-helpers,profile,proxy,restore,sanitize}.sh
+  lib/snapshot_tools.py        # structured dconf/bun/pi/zen/home transforms + tests
 docs/
   en/, zh-CN/                  # user documentation, bilingual
   agents/{MEMORY,ARCHITECTURE,TASKS}.md
@@ -96,9 +97,8 @@ A conforming module directory contains:
 
 `scripts/module.sh` is the only entry point: it validates the module, refuses to
 run as root, forwards module-specific flags that follow the module name, and
-reports installed state from `installed-check`. A directory under `modules/`
-without `install.sh` (currently `modules/sddm`, consumed by
-`scripts/sync-sddm-theme.sh`) is reported and skipped; see `TASKS.md`.
+reports installed state from `installed-check`. Every directory under `modules/`
+(including `modules/sddm`) conforms to this contract.
 
 ## Script naming rules
 

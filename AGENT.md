@@ -87,7 +87,7 @@ test -f modules/sddm/sugar-candy/Main.qml || echo "STAGE4 WILL DIE"
 登录自启只对下次登录生效；当前会话内立即启用：
 
 ```bash
-noctalia --version                         # 当前实测 v5.2.1 (5.2.1-1-dirty)
+noctalia --version                         # 原生 Noctalia，勿杀掉改跑旧 qs
 # 仅在原生实例尚未运行时启动；不要杀掉原生实例改跑 qs
 noctalia --daemon
 noctalia msg status                        # 原生实例实时状态
@@ -149,7 +149,7 @@ GitHub 完全不可达时才考虑旧克隆离线兜底。
 - 临时提权文件（sudoers.d/askpass）用完必须删除
 - 不让备份目录里堆积多代副本：恢复脚本只保留一份，模块安装器同理
 
-Noctalia 当前为原生 `/usr/bin/noctalia`（CachyOS `5.5.0-1.1`，日志自报 `5.5.0-1-dirty`），
+Noctalia 为原生 `/usr/bin/noctalia`（详见 `docs/agents/MEMORY.md` 与 `docs/zh-CN/configuration.md`），
 不是 QuickShell 的 `noctalia-shell`。配置底层在 `~/.config/noctalia/config.toml`
 和 `widgets.toml`，GUI 保存到 `~/.local/state/noctalia/settings.toml` 并覆盖底层值；
 本地插件 `~/.local/share/noctalia/plugins/storage-gb` 也纳管。

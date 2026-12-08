@@ -207,29 +207,27 @@ means upstream code that must stay untouched.
 | App | Paths | Hand-written | Vendored — do not edit | Watch out for |
 |---|---|---|---|---|
 | ani-rss | `Projects/ASS/config/{ani,config}.v2.json` | both | — | `config.v2.json` carries downloader/API credentials, the login password and the instance UUID; `sanitize.sh` blanks them |
-| cachyos-hello | `.config/cachyos-hello.json` | yes | — | — |
 | clash-verge | `.config/autostart/Clash Verge.desktop`, `.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` | both | — | `Script.js` is the only portable Clash file; subscriptions and credentials are excluded and rejected by `audit.sh` |
 | fastfetch | `.config/fastfetch/` | yes | — | — |
-| fcitx5 | `.config/fcitx5/`, `.local/bin/fcitx5-toggle-japanese` | `conf/`, the helper script | `pinyin/`, caches | `conf/cached_layouts` is a cache but harmless |
+| fcitx5 | `.config/fcitx5/`, `.local/bin/fcitx5-toggle-japanese` | `conf/`, the helper script | `pinyin/`, caches | `conf/cached_layouts` is a cache and pruned by `sanitize.sh` |
 | fontconfig | `.config/fontconfig/fonts.conf` | yes | — | — |
 | git | `.gitconfig` | yes | — | `user.email` is stripped from the public snapshot |
 | go-musicfox | `.config/go-musicfox/config.toml` | yes | — | — |
-| gtk | `.config/gtk-3.0/` | yes | — | GTK4 config is not snapshotted |
+| gtk | `.config/gtk-3.0/settings.ini` | yes | — | GTK4 config and empty `bookmarks` are not snapshotted |
 | kitty | `.config/kitty/` | `kitty.conf` | `themes/shorin.conf` | — |
-| koreader | `.config/koreader/` | `defaults.custom.lua`, `settings/*.lua`, `patches/*.lua` | `plugins/vimkeys.koplugin/` | Two runtime layers are pruned by `sanitize.sh`: histories/caches/data, and `lastfile`/`lastdir` inside `settings.reader.lua`. `settings/*.sqlite3` never ship |
+| koreader | `.config/koreader/` | `defaults.custom.lua`, `settings/*.lua`, `patches/*.lua` | `plugins/vimkeys.koplugin/` | Two runtime layers are pruned by `sanitize.sh`: histories/caches/data/`settings/battery_stats.lua`, and `lastfile`/`lastdir` inside `settings.reader.lua`. `settings/*.sqlite3*` never ship |
+| lektra | `.config/lektra/` | yes | — | — |
 | micro | `.config/micro/settings.json`, `.config/micro/colorschemes/` | settings | vendored colorschemes | `syntax/` was deliberately deleted — never restore it |
 | mimeapps | `.config/mimeapps.list` | yes | — | — |
 | mpv | `.config/mpv/` | `mpv.conf`, `input.conf`, `profiles.conf`, `script-opts/*.conf`, `scripts/memo.lua` | `scripts/uosc/` + `fonts/` + `scripts/{autoload,evafast,inputevent,thumbfast}.lua` + `script-opts/uosc.conf`'s upstream defaults | `memo.lua` is ours; `script-opts/uosc.conf` is locally tuned; the playback cache and `memo-history.log` are runtime state |
-| niri | `.config/niri/`, `.local/bin/niri-hotkeys-zh`, `.local/bin/niri-screenshot-window`, `.local/bin/niri-stack-column`, `.local/share/niri/hotkeys-zh.txt` | all | — | `cfg/display.kdl` output scaling is machine-specific and re-applied by `post-restore-tweaks.sh`. `niri-stack-column` requires `jq`; opaque window screenshots require Python, ImageMagick and `wl-clipboard`, all in `required-extra.txt`. Niri writes PNGs asynchronously; the screenshot helper waits for IEND before conversion |
+| niri | `.config/niri/`, `.local/bin/niri-{hotkeys-zh,screenshot-window,stack-column,wallpaper-sync}`, `.local/share/niri/hotkeys-zh.txt` | all | — | `cfg/display.kdl` output scaling is machine-specific and re-applied by `post-restore-tweaks.sh`. `niri-stack-column` requires `jq`; opaque window screenshots require Python, ImageMagick and `wl-clipboard`, all in `required-extra.txt`. `niri-wallpaper-sync` is a standalone stdlib Python 3 script. Niri writes PNGs asynchronously; the screenshot helper waits for IEND before conversion |
 | noctalia | `.config/noctalia/`, `.local/state/noctalia/settings.toml`, `.local/share/noctalia/plugins/storage-gb` | `config.toml`, `widgets.toml`, GUI overrides, local `storage_gb` plugin | native plugin files | GUI settings override config defaults; the local storage widget displays Chinese labels and decimal GB. History/cache/private state are excluded. No backup backfill |
 | nvim | `.config/nvim/`, `.local/share/applications/neovim-markdown.desktop` | `init.lua`, `lua/**` | `doc/` | Lazy-lock pins plugin revisions; `clangd` comes from the system `clang` package, not Mason. Required extras also include `fd`, `tree-sitter-cli` and `curl`. `lua/plugins/markdown.lua` replaces `image.nvim`'s `from_url` with an in-config downloader (exit-code checked, retries, JPEG-trailing-data detection) and enables remote images only for Kitty's graphics protocol; `lua/plugins/lsp.lua` drives `vim.lsp.config`/`vim.lsp.enable` with the system `clangd` and a self-managed `jdtls`. Both are live configuration, not plugin churn — leave them in place |
 | obs-studio | `.config/obs-studio/{global.ini,user.ini,basic/scenes,basic/profiles,plugin_manager/modules.json}` | all | profiler logs (excluded) | `basic/profiles/*/service.json` holds the stream key and is deleted before publishing |
 | omp | `.omp/agent/config.yml`, `.omp/agent/models.yml`, `.omp/agent/themes/` | all three | everything else in `.omp/` | Only secret-free configuration is portable: `models.yml` must reference API keys by env var, custom themes stay JSON; `audit.sh` rejects any other `.omp` content |
 | pi | `.pi/agent/settings.json`, `.pi/agent/models-store.json`, `.pi/agent/npm/package.json` | all three | `auth.json`, `agent/sessions/`, `npm/node_modules/` | `auth.json` holds live OAuth tokens and an API key and is deleted by `sanitize.sh`; `deviceId` is stripped from `settings.json` as a machine identifier; the npm tree is a declaration only, never vendored; `audit.sh` rejects any other `.pi` content |
-| qt | `.config/QtProject.conf` | yes | — | `history`, `lastVisited`, `qtVersion` lines leak paths and are deleted |
-| shell | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile`, `.bash_logout` | all | — | Values of `*KEY*`/`*TOKEN*`/`*SECRET*`/`*PASSWORD*` exports are blanked; variable names stay so a restore reproduces the structure. `.zshenv` is captured because every zsh invocation reads it and it is where agent API keys are exported |
+| shell | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile` | all | — | Values of `*KEY*`/`*TOKEN*`/`*SECRET*`/`*PASSWORD*` exports are blanked; variable names stay so a restore reproduces the structure. `.zshenv` is captured because every zsh invocation reads it and it is where agent API keys are exported |
 | starship | `.config/starship.toml` | yes | — | — |
-| thunar | `.config/Thunar/uca.xml` | yes | — | — |
 | wallpapers | `Pictures/Wallpapers/` | images | — | `.comments/` metadata is runtime state; `sync-sddm-theme.sh` copies one into the SDDM theme |
 | wechat | `.local/share/applications/wechat.desktop` | yes | — | — |
 | xdg-user-dirs | `.config/user-dirs.dirs`, `.config/user-dirs.locale` | both | — | Renaming directories on an old install is a manual step; no script rewrites XDG dirs |

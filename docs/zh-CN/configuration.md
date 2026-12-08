@@ -15,32 +15,29 @@
 | 应用 | 目录 | 拥有的路径（相对 `$HOME`） |
 | --- | --- | --- |
 | AniRSS（追番 RSS） | `configs/apps/ani-rss/` | `Projects/ASS/config/{ani,config}.v2.json` |
-| CachyOS Hello | `configs/apps/cachyos-hello/` | `.config/cachyos-hello.json` |
 | Clash Verge | `configs/apps/clash-verge/` | `.config/autostart/Clash Verge.desktop`、`.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
 | Fastfetch | `configs/apps/fastfetch/` | `.config/fastfetch/` |
 | Fcitx5 | `configs/apps/fcitx5/` | `.config/environment.d/10-fcitx.conf`、`.config/fcitx5/`、`.local/bin/fcitx5-toggle-japanese` |
 | Fontconfig | `configs/apps/fontconfig/` | `.config/fontconfig/` |
 | Git | `configs/apps/git/` | `.gitconfig` |
 | Go-musicfox | `configs/apps/go-musicfox/` | `.config/go-musicfox/` |
-| GTK | `configs/apps/gtk/` | `.config/gtk-3.0/` |
+| GTK | `configs/apps/gtk/` | `.config/gtk-3.0/settings.ini` |
 | Kitty | `configs/apps/kitty/` | `.config/kitty/` |
 | KOReader | `configs/apps/koreader/` | `.config/koreader/` |
+| Lektra | `configs/apps/lektra/` | `.config/lektra/` |
 | Micro | `configs/apps/micro/` | `.config/micro/settings.json`、`.config/micro/colorschemes/` |
 | MIME 默认 | `configs/apps/mimeapps/` | `.config/mimeapps.list` |
 | MPV | `configs/apps/mpv/` | `.config/mpv/` |
 | Neovim | `configs/apps/nvim/` | `.config/nvim/`、`.local/share/applications/neovim-markdown.desktop` |
-| Niri | `configs/apps/niri/` | `.config/niri/`、`.local/bin/niri-{hotkeys-zh,screenshot-window,stack-column}`、`.local/share/niri/hotkeys-zh.txt` |
+| Niri | `configs/apps/niri/` | `.config/niri/`、`.local/bin/niri-{hotkeys-zh,screenshot-window,stack-column,wallpaper-sync}`、`.local/share/niri/hotkeys-zh.txt` |
 | Noctalia | `configs/apps/noctalia/` | `.config/noctalia/`、`.local/state/noctalia/settings.toml`、`.local/share/noctalia/plugins/storage-gb/` |
 | OBS Studio | `configs/apps/obs-studio/` | `.config/obs-studio/{global.ini,user.ini,basic/scenes,basic/profiles,plugin_manager/modules.json}` |
 | OMP（Oh My Pi 配置） | `configs/apps/omp/` | `.omp/agent/config.yml`、`.omp/agent/models.yml`、`.omp/agent/themes/` |
 | Pi（pi coding agent） | `configs/apps/pi/` | `.pi/agent/settings.json`、`.pi/agent/models-store.json`、`.pi/agent/npm/package.json` |
-| Qt | `configs/apps/qt/` | `.config/QtProject.conf` |
-| Shell | `configs/apps/shell/` | `.zshrc`、`.zshenv`、`.bashrc`、`.bash_profile`、`.bash_logout` |
+| Shell | `configs/apps/shell/` | `.zshrc`、`.zshenv`、`.bashrc`、`.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
-| Thunar | `configs/apps/thunar/` | `.config/Thunar/uca.xml` |
 | Wallpapers（壁纸） | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
-| Wine | `configs/apps/wine/` | `.local/share/applications/wine.desktop` |
 | XDG 用户目录 | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`、`.config/user-dirs.locale` |
 | Yazi | `configs/apps/yazi/` | `.config/yazi/` |
 | Zed | `configs/apps/zed/` | `.config/zed/settings.json`、`.config/zed/keymap.json`、`.config/zed/snippets/` |
@@ -59,7 +56,7 @@ niri 的 `environment{}` 只作用于它自己 spawn 的进程，而启动器经
 
 每次提交前，采集清洗器（`scripts/lib/sanitize.sh`）会作用在每个应用目录上：
 
-- 运行态删除而非入库：mpv 缓存与播放历史、KOReader 阅读历史/缓存/单书数据库、
+- 运行态删除而非入库：mpv 缓存与播放历史、KOReader 阅读历史/缓存/单书数据库/`settings/battery_stats.lua`、
   壁纸注释元数据、pi 会话记录与 `node_modules/`；
 - 备份文件（`*.bak`、`*.bak-*`、`*.old`）删除：恢复取的是正式文件，不是备份；
 - 凭据清空但保留结构：shell rc 中 `KEY`/`TOKEN`/`SECRET`/`PASSWORD` 的值、
@@ -195,12 +192,10 @@ Sioyek `prefs.config`、Zed 设置、Micro 键位、fcitx5 profile 格式），�
 | fcitx5 | 5.1.23 | `profile`/`config` 选项名 |
 | SDDM + Sugar Candy | 0.21.0 / 模块 | `theme.conf`、Qt6 QML API |
 | OBS Studio | 33.0.1 | `basic/profiles/`、`basic/scenes/` JSON 结构 |
-| Thunar | 4.20.10 | 自定义动作 XML（`uca.xml`） |
 | Yazi | 26.9.1 | `yazi.toml` 键（`[opener]` 列表、`[open].prepend_rules` 顺序）、`keymap.toml` 键 |
 | Starship | 1.27.0 | `starship.toml` 模块 |
 | Clash Verge Rev | 2.5.8 | 扩展脚本 API（`main(config)`） |
 | Git | 2.56.0 | `.gitconfig` 段名 |
-| Qt | 6.12.0 | `QtProject.conf` 键 |
 | zsh | 5.9.2 | rc 加载顺序（`.zshenv` → `.zshrc`） |
 
 ## 明确不进入公开仓库

@@ -98,10 +98,5 @@ fi
 if [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
     source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
-export PATH="$HOME/.local/bin:$PATH"
 export COMMAND_CODE_API_KEY=''
 export LOCAL_NOTEBOOK_DEV=1
-
-
-# Added by Antigravity CLI installer
-export PATH="/home/eurekaimer/.local/bin:$PATH"

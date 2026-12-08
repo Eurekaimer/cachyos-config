@@ -18,32 +18,29 @@ install tree in between.
 | Application | Directory | Owns, relative to `$HOME` |
 | --- | --- | --- |
 | AniRSS | `configs/apps/ani-rss/` | `Projects/ASS/config/{ani,config}.v2.json` |
-| CachyOS Hello | `configs/apps/cachyos-hello/` | `.config/cachyos-hello.json` |
 | Clash Verge | `configs/apps/clash-verge/` | `.config/autostart/Clash Verge.desktop`, `.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
 | Fastfetch | `configs/apps/fastfetch/` | `.config/fastfetch/` |
 | Fcitx5 | `configs/apps/fcitx5/` | `.config/environment.d/10-fcitx.conf`, `.config/fcitx5/`, `.local/bin/fcitx5-toggle-japanese` |
 | Fontconfig | `configs/apps/fontconfig/` | `.config/fontconfig/` |
 | Git | `configs/apps/git/` | `.gitconfig` |
 | Go-musicfox | `configs/apps/go-musicfox/` | `.config/go-musicfox/` |
-| GTK | `configs/apps/gtk/` | `.config/gtk-3.0/` |
+| GTK | `configs/apps/gtk/` | `.config/gtk-3.0/settings.ini` |
 | Kitty | `configs/apps/kitty/` | `.config/kitty/` |
 | KOReader | `configs/apps/koreader/` | `.config/koreader/` |
+| Lektra | `configs/apps/lektra/` | `.config/lektra/` |
 | Micro | `configs/apps/micro/` | `.config/micro/settings.json`, `.config/micro/colorschemes/` |
 | MIME defaults | `configs/apps/mimeapps/` | `.config/mimeapps.list` |
 | MPV | `configs/apps/mpv/` | `.config/mpv/` |
 | Neovim | `configs/apps/nvim/` | `.config/nvim/`, `.local/share/applications/neovim-markdown.desktop` |
-| Niri | `configs/apps/niri/` | `.config/niri/`, `.local/bin/niri-{hotkeys-zh,screenshot-window,stack-column}`, `.local/share/niri/hotkeys-zh.txt` |
+| Niri | `configs/apps/niri/` | `.config/niri/`, `.local/bin/niri-{hotkeys-zh,screenshot-window,stack-column,wallpaper-sync}`, `.local/share/niri/hotkeys-zh.txt` |
 | Noctalia | `configs/apps/noctalia/` | `.config/noctalia/`, `.local/state/noctalia/settings.toml`, `.local/share/noctalia/plugins/storage-gb/` |
 | OBS Studio | `configs/apps/obs-studio/` | `.config/obs-studio/{global.ini,user.ini,basic/scenes,basic/profiles,plugin_manager/modules.json}` |
 | OMP | `configs/apps/omp/` | `.omp/agent/config.yml`, `.omp/agent/models.yml`, `.omp/agent/themes/` |
 | Pi | `configs/apps/pi/` | `.pi/agent/settings.json`, `.pi/agent/models-store.json`, `.pi/agent/npm/package.json` |
-| Qt | `configs/apps/qt/` | `.config/QtProject.conf` |
-| Shell | `configs/apps/shell/` | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile`, `.bash_logout` |
+| Shell | `configs/apps/shell/` | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
-| Thunar | `configs/apps/thunar/` | `.config/Thunar/uca.xml` |
 | Wallpapers | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
-| Wine | `configs/apps/wine/` | `.local/share/applications/wine.desktop` |
 | XDG user dirs | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`, `.config/user-dirs.locale` |
 | Yazi | `configs/apps/yazi/` | `.config/yazi/` |
 | Zed | `configs/apps/zed/` | `.config/zed/settings.json`, `.config/zed/keymap.json`, `.config/zed/snippets/` |
@@ -67,8 +64,8 @@ The capture sanitizer (`scripts/lib/sanitize.sh`) runs on every app tree before
 it is committed:
 
 - runtime state is deleted, not versioned: mpv cache and play history, KOReader
-  reading history/caches/per-book databases, wallpaper comment metadata, pi
-  session transcripts and `node_modules/`;
+  reading history/caches/per-book databases/`settings/battery_stats.lua`,
+  wallpaper comment metadata, pi session transcripts and `node_modules/`;
 - backups (`*.bak`, `*.bak-*`, `*.old`) are deleted, because a restore
   reproduces the live file from the pristine copy;
 - credentials are blanked while the structure stays: `KEY`/`TOKEN`/`SECRET`/
@@ -218,12 +215,10 @@ both the config and this table in the same commit.
 | fcitx5 | 5.1.23 | `profile`/`config` option names |
 | SDDM + Sugar Candy | 0.21.0 / module | `theme.conf`, Qt6 QML API |
 | OBS Studio | 33.0.1 | `basic/profiles/`, `basic/scenes/` JSON schema |
-| Thunar | 4.20.10 | custom action XML (`uca.xml`) |
 | Yazi | 26.9.1 | `yazi.toml` keys (`[opener]` lists, `[open].prepend_rules` order), `keymap.toml` keys |
 | Starship | 1.27.0 | `starship.toml` modules |
 | Clash Verge Rev | 2.5.8 | extension script API (`main(config)`) |
 | Git | 2.56.0 | `.gitconfig` section names |
-| Qt | 6.12.0 | `QtProject.conf` keys |
 | zsh | 5.9.2 | rc file ordering (`.zshenv` → `.zshrc`) |
 
 ## Excluded from the public repository
