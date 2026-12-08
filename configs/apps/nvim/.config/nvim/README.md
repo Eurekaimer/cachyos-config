@@ -15,7 +15,7 @@ nvim
 - 基础环境：Neovim **>= 0.12**、Git、真彩色终端；图标建议使用 Nerd Font。
 - 文件查找/全文搜索：安装 `fd`、`ripgrep`。
 - 系统剪贴板：`wl-copy` 或 `xclip`；中文输入法自动切换：`fcitx5-remote`。
-- 可选功能依赖：C/C++ LSP 需要 `clangd`（Arch 的 `clang` 包）；图片需要 Kitty、ImageMagick 与 curl；Java 需要 JDK 21+；外部格式化需要 `clang-format`；Git 界面需要 LazyGit；刷题需要 curl。
+- 可选功能依赖：C/C++ LSP 需要 `clangd`（Arch 的 `clang` 包）；图片需要 Kitty、ImageMagick 与 curl；Markdown 数学公式还需要 `pdflatex` 及 TeX Live 的 `standalone`、`preview`、`varwidth` 宏包（Arch 上即 `texlive-latexextra`，缺任一项时公式退回源码显示）；Java 需要 JDK 21+；外部格式化需要 `clang-format`；Git 界面需要 LazyGit；刷题需要 curl。
 - 测试：Python 项目测试依赖、Go 工具链、Rust `cargo-nextest`；Java 使用 jdtls 与 JUnit runner，见[测试说明](docs/languages.md#测试neotest)。
 
 ## 常用入口
@@ -33,7 +33,7 @@ nvim
 | LSP 格式化 / Conform 文件或选区格式化 | `<leader>cf` / `<leader>cF` |
 | 当前文件关键词补全或 snippet 前进 / 后退 | `<Tab>` / `<S-Tab>` |
 | 跳出 `()` / `[]` / `{}` | `<C-Tab>`（终端备用：`<M-l>`） |
-| Markdown 渲染 / 图片开关 | `<leader>mr` / `<leader>mi` |
+| Markdown 渲染 / Markdown 普通图片开关 | `<leader>mr` / `<leader>mi` |
 | 最近测试 / 当前文件测试 / 结果树 | `<leader>Tn` / `<leader>Tf` / `<leader>Ts` |
 
 完整键位见[快捷键参考](docs/keymaps.md)。
@@ -71,7 +71,7 @@ init.lua
 | [架构与编辑器行为](docs/architecture.md) | 完整目录、插件职责与加载方式、主题、自动保存、状态栏、输入法 |
 | [完整快捷键](docs/keymaps.md) | 通用编辑、补全、窗口、导航、大纲、LSP、环绕操作 |
 | [LSP、Java、格式化与测试](docs/languages.md) | 服务器、Java 项目与重构、格式化器、neotest 依赖与限制 |
-| [Markdown 渲染与图片](docs/markdown.md) | 渲染开关、依赖、图片诊断、兼容处理与远程下载风险 |
+| [Markdown 渲染与图片](docs/markdown.md) | 渲染开关、数学公式图片、依赖、图片诊断、兼容处理与远程下载风险 |
 | [数学 snippets 与 callouts](docs/snippets.md) | 触发词、自动展开、数学模式门控、callout 输入；不是 `.tex` 工程配置 |
 | [LeetCode 刷题](docs/leetcode.md) | 国内站点、登录、内置 Hot100、题单管理与全屏左右等分 |
 

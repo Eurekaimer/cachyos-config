@@ -156,21 +156,28 @@ return {
     end,
     opts = {
       completions = { lsp = { enabled = true } },
+      -- Snacks renders math as images; render-markdown's concealing would fight it.
+      latex = { enabled = false },
     },
   },
 
   {
     "3rd/image.nvim",
     build = false,
-    -- `ft` alone never fires for a directly opened image: Neovim detects the
-    -- filetype from the file name, and hijack_file_patterns needs an earlier
-    -- event to take over the buffer.
-    event = "BufReadPre *.png,*.jpg,*.jpeg,*.gif,*.webp,*.avif",
+    -- Snacks' image module owns directly opened image files; image.nvim only
+    -- handles ordinary images inside Markdown. `ImageReport` loads it on demand.
+    cmd = { "ImageReport" },
     ft = "markdown",
     cond = function()
       return not vim.g.neovide and vim.env.KITTY_WINDOW_ID ~= nil
     end,
     config = function(_, opts)
+      -- Both plugins read `markdown_inline/images.scm`. image.nvim parses the
+      -- query itself for ordinary Markdown images, so clearing the named query
+      -- stops Snacks from drawing the same image twice. Snacks still finds math
+      -- through `latex/images.scm`. Only set when image.nvim actually loads;
+      -- otherwise Snacks keeps its default image handling.
+      vim.treesitter.query.set("markdown_inline", "images", "")
       require("image/image").from_url = download_image
       accept_jpeg_with_trailer()
       require("image").setup(opts)
@@ -206,7 +213,7 @@ return {
         "snacks_picker_preview",
       },
       editor_only_render_when_focused = true,
-      hijack_file_patterns = { "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.avif" },
+      hijack_file_patterns = {},
     },
   },
 }

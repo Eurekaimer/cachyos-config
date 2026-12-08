@@ -127,7 +127,7 @@ Markdown 默认展开所有层级，大纲折叠会同步收起正文中的整�
 | 按键 | 作用 |
 |---|---|
 | `<leader>mr` | 切换文本渲染 |
-| `<leader>mi` | 切换图片显示；仅 Kitty 中可用 |
+| `<leader>mi` | 切换 Markdown 内的普通图片；仅 Kitty 中可用，不影响公式图片 |
 
 ### LSP
 

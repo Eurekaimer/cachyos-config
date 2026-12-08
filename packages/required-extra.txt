@@ -5,10 +5,12 @@
 7zip            # KOReader dictionary packs (modules/koreader/README.md)
 clang           # Neovim clangd C/C++ LSP and clang-format (configs/apps/nvim/)
 curl            # KOReader dictionary packs, Neovim leetcode plugin
-imagemagick     # configs/apps/niri/.local/bin/niri-screenshot-window
+ghostscript     # Neovim Snacks math rendering, PDF to PNG (configs/apps/nvim/)
+imagemagick     # niri-screenshot-window; Neovim image and math rendering (configs/apps/nvim/)
 jq              # configs/apps/niri/.local/bin/niri-stack-column
 fd              # Neovim Snacks picker file search (configs/apps/nvim/)
 npm             # modules/bili-live-hime (Tauri build)
 python          # configs/apps/niri/.local/bin/niri-screenshot-window
+texlive-latexextra # Neovim Snacks math: standalone, preview, varwidth (configs/apps/nvim/)
 tree-sitter-cli # nvim-treesitter v1 parser builds (configs/apps/nvim/)
 wl-clipboard    # niri-screenshot-window (wl-copy)

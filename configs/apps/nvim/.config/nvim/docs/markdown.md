@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [数学 snippets 与 callouts](snippets.md)
 
-配置入口：`lua/plugins/markdown.lua`。`<leader>mr` 切换文本渲染，`<leader>mi` 切换图片显示。图片功能需要 Kitty 与 ImageMagick，远程图片还需要 curl。
+配置入口：`lua/plugins/markdown.lua`（render-markdown、image.nvim）与 `lua/plugins/ui.lua`（Snacks 的 image 模块）。`<leader>mr` 切换文本渲染，`<leader>mi` 切换 Markdown 普通图片。图片功能需要 Kitty 与 ImageMagick，远程图片还需要 curl；数学公式图片还需要 `pdflatex` 与 TeX Live 的 `standalone`、`preview`、`varwidth` 宏包。
 
 ### 文本渲染
 
@@ -14,7 +14,23 @@
 :RenderMarkdown disable
 ```
 
-### 图片显示
+### 数学公式（Snacks image）
+
+`snacks.nvim` 的 `image` 模块把 `$…$`、跨行 `$$…$$` 与单行 `$$ … $$` 编译成 PNG，再用 Kitty Graphics Protocol 贴到缓冲区上；源码被 conceal，光标进入公式区域时恢复显示以便编辑。render-markdown 的 `latex` 渲染已关闭（`latex = { enabled = false }`），否则它会用字符替换公式，与图片互相覆盖。
+
+- 依赖：`pdflatex`、`magick`、`gs`；模板使用 `standalone`（`preview` + `varwidth` 选项）与 `amsmath` 系列宏包，缺任何一项时公式退回源码显示。Arch 上这三个宏包由 `texlive-latexextra` 提供。
+- 缓存：`stdpath("cache")/snacks/image-288dpi`，独立于旧的 192 DPI 缓存，避免读到旧的模糊图片；删除该目录即可强制重编。
+- 渲染参数：`magick` 以 `-density 288` 出图并 `-trim`，`convert.notify = true` 让编译失败有提示。
+- Neovide 不实现该协议，`image.enabled` 已按 `not vim.g.neovide` 关闭。
+
+```vim
+:checkhealth snacks          " 终端协议、pdflatex、Treesitter、ImageMagick
+:checkhealth nvim-treesitter " latex、markdown、markdown_inline 解析器
+```
+
+布局限制：Snacks 只在公式图片高度为一行时真正嵌入行内，较高的块公式显示为锚点下方的独立视觉行，不保证与原文本基线对齐；公式不会被居中，左边界跟随锚点列。
+
+### Markdown 普通图片（image.nvim）
 
 image.nvim 使用 Kitty Graphics Protocol：
 
@@ -22,7 +38,9 @@ image.nvim 使用 Kitty Graphics Protocol：
 - 图片最大宽度为窗口的 80%，最大高度为窗口的 40%；
 - 进入插入模式时暂时隐藏图片，退出插入模式后恢复；
 - 浮窗覆盖图片时自动清理，编辑器失焦时隐藏；
-- 直接打开 PNG、JPEG、GIF、WebP、AVIF 文件也会尝试显示。
+- 直接打开 PNG、JPEG、GIF、WebP、AVIF 由 Snacks 的 image 模块接管，image.nvim 的 `hijack_file_patterns` 已清空；`:ImageReport` 仍可用，它按需加载 image.nvim。
+
+两个插件都会读 `markdown_inline` 的 `images` 查询：image.nvim 自己解析该查询取普通图片，Snacks 读同名的命名查询。配置在 image.nvim 实际加载时把该命名查询置空（`vim.treesitter.query.set("markdown_inline", "images", "")`），所以普通图片只被画一次；Snacks 仍通过 `latex` 的 `images` 查询找公式。image.nvim 未加载时（例如 Ghostty）不置空，Snacks 保持默认的普通图片处理。
 
 示例：
 
@@ -56,7 +74,7 @@ image.nvim 使用 Kitty Graphics Protocol：
   截断下载因不含结束标记仍会被正确拒绝。上游同一问题的 PR（3rd/image.nvim#379）选择直接
   删除该校验，本配置的做法保留了截断防护。
 
-限制：当前后端只在 Kitty 或兼容 Kitty Graphics Protocol 的终端内启用。Neovide 不实现该协议，所以 Neovide 中仍显示 Markdown 图片语法文本。
+限制：图片与公式都只在支持 Kitty Graphics Protocol 的终端内显示。`image.nvim` 的启用条件更严，除 `KITTY_WINDOW_ID` 外还要求非 Neovide，因此在 Ghostty 中它不加载、`<leader>mi` 无效，此时 Markdown 普通图片与公式都由 Snacks 负责；Neovide 不实现该协议，两者都退回显示图片链接与公式源码。
 
 光标拖尾（smear-cursor）会留下隐藏浮窗，`window_overlap_clear_ft_ignore` 已把
 `smear-cursor` 列为忽略项，否则这些浮窗会被当作遮挡窗口而跳过整张图片的渲染。
