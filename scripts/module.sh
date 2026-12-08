@@ -25,6 +25,9 @@ Commands:
   install MODULE       Run modules/<MODULE>/install.sh
   uninstall MODULE     Run modules/<MODULE>/uninstall.sh
 
+Module arguments after MODULE are forwarded verbatim, so a module's own
+--dry-run and --help are handled by its script.
+
 Options:
   --dry-run            Print the command that would run; change nothing
   -h, --help           Show this help
@@ -127,10 +130,11 @@ cmd_run() {
     # Module-specific flags after MODULE (e.g. koreader --force) are forwarded
     # verbatim. --dry-run is forwarded only when the module's own parser knows
     # it (which yields a per-step preview); otherwise module.sh prints the
-    # command and does not run the module at all.
+    # command and does not run the module at all. A module either carries a
+    # literal --dry-run) branch or delegates to module_parse_standard_args.
     local args=("${extra_args[@]}")
     if (( dry_run )); then
-        if grep -q -- '--dry-run)' "$script"; then
+        if grep -qE -- '(--dry-run\)|module_parse_standard_args)' "$script"; then
             args+=(--dry-run)
         else
             print_cmd "$script" ${args[@]+"${args[@]}"}
@@ -153,8 +157,13 @@ while (($#)); do
             ;;
         --dry-run) dry_run=1 ;;
         -h|--help)
-            usage
-            exit 0
+            # After install/uninstall MODULE, help belongs to the module.
+            if [[ -n "$module_name" && ( "$action" == install || "$action" == uninstall ) ]]; then
+                extra_args+=("$1")
+            else
+                usage
+                exit 0
+            fi
             ;;
         -*)
             # Anything else belongs to the module's own install.sh/uninstall.sh.
@@ -162,8 +171,13 @@ while (($#)); do
             extra_args+=("$1")
             ;;
         *)
-            [[ -z "$module_name" ]] || die "Only one module may be given (got '$module_name' and '$1')"
-            module_name=$1
+            if [[ -z "$module_name" ]]; then
+                module_name=$1
+            else
+                # Everything after MODULE is a module argument, including
+                # values such as the FILE in --wallpaper FILE.
+                extra_args+=("$1")
+            fi
             ;;
     esac
     shift

@@ -116,7 +116,7 @@ restore_from_backup() {
 # requested file inside that tree. Not called in a subshell: the cache and the
 # EXIT-trap cleanup both live in this shell.
 fetch_original() {
-    local file=$1 rel="${1#"$koreader_root/"}"
+    local rel="${1#"$koreader_root/"}"
 
     if [[ -z "$upstream_clone_dir" ]]; then
         local pkg_ver
@@ -177,7 +177,8 @@ patch_lua_files() {
     local probe_broken='or lfs.attributes("/usr/bin/hwdetect")'
     if grep -Fq "$probe_broken" "$koreader_device_lua"; then
         log "koreader-bin shipped the broken Kobo probe; planning patch"
-        local backup_path="$koreader_device_lua.bak-$(date +%Y%m%d)"
+        local backup_path
+        backup_path="$koreader_device_lua.bak-$(date +%Y%m%d)"
         if [[ -e "$backup_path" ]]; then
             log "Backup already present: $backup_path"
         else
@@ -206,7 +207,8 @@ patch_lua_files() {
     local footer_broken='if self.view.view_mode == "page" then'
     if grep -Fq "$footer_broken" "$koreader_footer_lua"; then
         log "koreader-bin shipped the unguarded footer scroll branch; planning patch"
-        local footer_backup_path="$koreader_footer_lua.bak-$(date +%Y%m%d)"
+        local footer_backup_path
+        footer_backup_path="$koreader_footer_lua.bak-$(date +%Y%m%d)"
         if [[ -e "$footer_backup_path" ]]; then
             log "Backup already present: $footer_backup_path"
         else
