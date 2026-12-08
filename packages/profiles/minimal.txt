@@ -190,6 +190,9 @@ texlive-latex
 texlive-latexrecommended
 zotero
 
+# [13-compat] 兼容层：Windows 应用（Wine）
+wine
+
 # [15-dev-toolchain] 开发工具链：语言运行时与语言服务器
 bun
 git

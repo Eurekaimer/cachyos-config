@@ -16,6 +16,10 @@ backups/
 # Generated Zed math snippet JSON (rebuilt by zed-math-snippets/generate.py)
 configs/apps/zed/zed-math-snippets/dist/
 
+# Python bytecode
+__pycache__/
+*.py[cod]
+
 # Editor and OS noise
 .DS_Store
 .idea/
