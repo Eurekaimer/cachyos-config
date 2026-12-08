@@ -113,9 +113,14 @@ snapshot_apps() {
 # same sanitizer a capture would, then diffing. This is the "$HOME vs snapshot"
 # question: a full manual review is not needed, and there are no false
 # positives from runtime state the snapshot intentionally drops.
-check_apps() {
+check_apps() (
     local app path source snapshot stage rc=0
     stage=$(mktemp -d)
+    cleanup_check() {
+        rm -rf -- "$stage"
+        return 0
+    }
+    trap cleanup_check EXIT
     while IFS=$'\t' read -r app path; do
         [[ -n "$app" ]] || continue
         source="$HOME/$path"
@@ -142,9 +147,8 @@ check_apps() {
             rc=1
         fi
     done < <(apps_manifest "$REPO_ROOT")
-    rm -rf -- "$stage"
     return "$rc"
-}
+)
 
 # --- home direction --------------------------------------------------------
 restore_apps_to_home() {

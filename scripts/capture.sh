@@ -124,28 +124,8 @@ mkdir -p -- "$config_root/system/portable" "$config_root/dconf" \
 capture_group / "$config_root/system/portable" "$manifest_root/system-portable-paths.txt"
 
 if command -v dconf >/dev/null 2>&1; then
-    dconf dump / | python3 -c '
-import sys
-
-section = ""
-for line in sys.stdin:
-    if line.startswith("[") and line.rstrip().endswith("]"):
-        section = line.rstrip()
-    if section.startswith("[org/gnome/portal/filechooser/"):
-        continue
-    # gthumb records the last opened file and folder under both its browser
-    # and its top-level section; both are runtime paths, not settings.
-    if section.startswith("[org/gnome/gthumb") and line.startswith(
-        (
-            "startup-current-file=",
-            "startup-location=",
-            "session-current-file=",
-            "session-location=",
-        )
-    ):
-        continue
-    sys.stdout.write(line)
-' >"$config_root/dconf/user.ini"
+    dconf dump / | python3 "$SCRIPT_DIR/lib/snapshot_tools.py" filter-dconf \
+        >"$config_root/dconf/user.ini"
 else
     warn "dconf is unavailable; desktop dconf settings were not captured"
 fi
@@ -165,39 +145,19 @@ else
     : >"$packages_root/toolchains/rustup.txt"
 fi
 
-if [[ -f "$captured_home/.bun/install/global/package.json" ]]; then
-    python3 - "$captured_home/.bun/install/global/package.json" "$packages_root/toolchains/bun.txt" <<'PY'
-import json
-import sys
-
-source, destination = sys.argv[1:]
-with open(source, encoding="utf-8") as handle:
-    package = json.load(handle)
-entries = {}
-for section in ("dependencies", "devDependencies", "optionalDependencies"):
-    entries.update(package.get(section, {}))
-with open(destination, "w", encoding="utf-8") as handle:
-    for name in sorted(entries):
-        handle.write(f"{name}@{entries[name]}\n")
-PY
+bun_json="$captured_home/.bun/install/global/package.json"
+bun_list="$packages_root/toolchains/bun.txt"
+if [[ -f "$bun_json" ]]; then
+    omp_args=()
     if command -v omp >/dev/null 2>&1; then
         omp_version=$(omp --version)
         omp_version=${omp_version#omp/}
-        python3 - "$packages_root/toolchains/bun.txt" "$omp_version" <<'PY'
-import sys
-
-path, version = sys.argv[1:]
-with open(path, encoding="utf-8") as handle:
-    packages = handle.readlines()
-with open(path, "w", encoding="utf-8") as handle:
-    for package in packages:
-        if package.startswith("@oh-my-pi/pi-coding-agent@"):
-            package = f"@oh-my-pi/pi-coding-agent@{version}\n"
-        handle.write(package)
-PY
+        omp_args=(--omp-version "$omp_version")
     fi
+    python3 "$SCRIPT_DIR/lib/snapshot_tools.py" export-bun \
+        "$bun_json" "$bun_list" "${omp_args[@]}"
 else
-    : >"$packages_root/toolchains/bun.txt"
+    : >"$bun_list"
 fi
 
 # A service snapshot is not an install list. Only units provided by an installed

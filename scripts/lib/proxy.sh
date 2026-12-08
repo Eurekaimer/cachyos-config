@@ -14,7 +14,8 @@ PROXY_HTTP="http://${PROXY_HOST}:${PROXY_PORT}"
 PROXY_SOCKS="socks5h://${PROXY_HOST}:${PROXY_PORT}"
 
 proxy_available() {
-    if command -v ss >/dev/null 2>&1 && ss -tln 2>/dev/null | grep -q "${PROXY_HOST}:${PROXY_PORT}"; then
+    if command -v ss >/dev/null 2>&1 && \
+        grep -q "${PROXY_HOST}:${PROXY_PORT}" < <(ss -tln 2>/dev/null); then
         return 0
     fi
     if command -v nc >/dev/null 2>&1 && nc -z "${PROXY_HOST}" "${PROXY_PORT}" 2>/dev/null; then

@@ -17,30 +17,51 @@ while IFS= read -r -d '' script; do
     bash -n "$script" || fail "Invalid shell syntax: ${script#"$REPO_ROOT/"}"
 done < <(find "$REPO_ROOT/scripts" -type f -name '*.sh' -print0)
 
+log "Checking module shell syntax"
+while IFS= read -r -d '' script; do
+    bash -n "$script" || fail "Invalid shell syntax: ${script#"$REPO_ROOT/"}"
+done < <(find "$REPO_ROOT/modules" -mindepth 2 -maxdepth 2 -type f \
+    \( -name 'install.sh' -o -name 'uninstall.sh' \) -print0)
+
+log "Checking ShellCheck warnings"
+if command -v shellcheck >/dev/null 2>&1; then
+    shellcheck_targets=()
+    while IFS= read -r -d '' script; do
+        shellcheck_targets+=("$script")
+    done < <(
+        find "$REPO_ROOT/scripts" -type f -name '*.sh' -print0
+        find "$REPO_ROOT/modules" -mindepth 2 -maxdepth 2 -type f \
+            \( -name 'install.sh' -o -name 'uninstall.sh' \) -print0
+    )
+    if ((${#shellcheck_targets[@]})); then
+        shellcheck -S warning "${shellcheck_targets[@]}" \
+            || fail "ShellCheck reported warnings"
+    fi
+else
+    warn "shellcheck is unavailable; ShellCheck gate skipped"
+fi
+
 log "Checking package profiles"
 if [[ -d "$REPO_ROOT/packages/profiles" ]]; then
     # Every profile entry must resolve to a repository package or an AUR name.
     # Names that resolve nowhere are typos that would abort a restore halfway.
     while IFS= read -r profile_file; do
         while IFS= read -r package; do
-            package=${package%%#*}
-            package=$(printf '%s' "$package" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
-            [[ -n "$package" ]] || continue
             if ! pacman -Si -- "$package" >/dev/null 2>&1 && \
                ! pacman -Qq -- "$package" >/dev/null 2>&1 && \
                ! paru -Si --aur -- "$package" >/dev/null 2>&1; then
                 fail "Could not verify repository, installed or AUR package: ${package} (${profile_file#"$REPO_ROOT/"})"
             fi
-        done <"$profile_file"
+        done < <(read_list "$profile_file")
     done < <(find "$REPO_ROOT/packages/profiles" -type f -name '*.txt' | sort)
 fi
 # These were removed deliberately: model runtimes are a profile decision now.
 # Match real entries only; a comment naming them is fine.
 for banned in llama-cpp shelly; do
-    if grep -rIh --exclude-dir='.git' -E "^[[:space:]]*${banned}[[:space:]]*(#.*)?$" \
-        "$REPO_ROOT/packages/profiles" | grep -q .; then
-        fail "Removed entry reappeared in a profile: $banned"
-    fi
+    banned_entries=$(grep -rIh --exclude-dir='.git' \
+        -E "^[[:space:]]*${banned}[[:space:]]*(#.*)?$" \
+        "$REPO_ROOT/packages/profiles" || true)
+    [[ -z "$banned_entries" ]] || fail "Removed entry reappeared in a profile: $banned"
 done
 
 log "Checking protected core packages"
@@ -79,10 +100,9 @@ fi
 
 log "Checking forbidden private/runtime paths"
 for forbidden in .ssh .gnupg .aws .kube google-chrome mozilla NetworkManager/system-connections com.rsplwe.bili-live-hime; do
-    if find "$REPO_ROOT/configs" -path "*/$forbidden*" -print -quit | grep -q .; then
-        fail "Forbidden snapshot path found: $forbidden"
-    fi
- done
+    forbidden_path=$(find "$REPO_ROOT/configs" -path "*/$forbidden*" -print -quit || true)
+    [[ -z "$forbidden_path" ]] || fail "Forbidden snapshot path found: $forbidden"
+done
 # The application layer mirrors $HOME, so the same rules apply to configs/apps/.
 # The vendored micro syntax tree shadows micro's built-in definitions and must
 # never come back.
@@ -93,29 +113,26 @@ fi
 # generated configurations, credentials and runtime state remain forbidden.
 clash_rel=".local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js"
 clash_authored="$REPO_ROOT/configs/apps/clash-verge/$clash_rel"
-if find "$REPO_ROOT/configs" -path '*/io.github.clash-verge-rev*' ! -type d \
-    ! -path "$clash_authored" -print -quit | grep -q .; then
-    fail "Forbidden snapshot path found: Clash Verge private/runtime data"
-fi
+clash_path=$(find "$REPO_ROOT/configs" -path '*/io.github.clash-verge-rev*' ! -type d \
+    ! -path "$clash_authored" -print -quit || true)
+[[ -z "$clash_path" ]] || fail "Forbidden snapshot path found: Clash Verge private/runtime data"
 # .omp holds runtime state (agent db, logs, install-id, sessions) and stays forbidden.
 # The portable set is secret-free configuration: frontend preferences, model/provider
 # metadata (API keys must be env-var references), and custom theme JSON.
-if find "$REPO_ROOT/configs" -path '*/.omp/*' ! -type d \
+omp_path=$(find "$REPO_ROOT/configs" -path '*/.omp/*' ! -type d \
     ! -path '*/.omp/agent/config.yml' \
     ! -path '*/.omp/agent/models.yml' \
-    ! -path '*/.omp/agent/themes/*.json' -print -quit | grep -q .; then
-    fail "Forbidden snapshot path found: .omp"
-fi
+    ! -path '*/.omp/agent/themes/*.json' -print -quit || true)
+[[ -z "$omp_path" ]] || fail "Forbidden snapshot path found: .omp"
 # .pi (the pi coding agent) holds auth.json (live OAuth tokens and API keys),
 # per-session transcripts, and an installed dependency tree; none are portable.
 # The allowlist is the secret-free configuration set: provider/model preferences,
 # the model catalog, and the dependency declaration (never node_modules).
-if find "$REPO_ROOT/configs" -path '*/.pi/*' ! -type d \
+pi_path=$(find "$REPO_ROOT/configs" -path '*/.pi/*' ! -type d \
     ! -path '*/.pi/agent/settings.json' \
     ! -path '*/.pi/agent/models-store.json' \
-    ! -path '*/.pi/agent/npm/package.json' -print -quit | grep -q .; then
-    fail "Forbidden snapshot path found: .pi"
-fi
+    ! -path '*/.pi/agent/npm/package.json' -print -quit || true)
+[[ -z "$pi_path" ]] || fail "Forbidden snapshot path found: .pi"
 
 # configs/apps/ is the single copy of every managed path, so the runtime paths
 # the sanitizer drops are checked there directly.
@@ -129,6 +146,7 @@ for runtime_path in \
     configs/apps/koreader/.config/koreader/ota \
     configs/apps/koreader/.config/koreader/screenshots \
     configs/apps/koreader/.config/koreader/history.lua \
+    configs/apps/koreader/.config/koreader/settings/battery_stats.lua \
     configs/apps/koreader/.config/koreader/settings/wikipedia_history.lua \
     configs/apps/koreader/.config/koreader/settings/bookinfo_cache.sqlite3 \
     configs/apps/koreader/.config/koreader/settings/statistics.sqlite3 \
@@ -136,10 +154,19 @@ for runtime_path in \
     [[ ! -e "$REPO_ROOT/$runtime_path" ]] || fail "Runtime snapshot path found: $runtime_path"
 done
 # Editor and tool backups are machine-local history, never configuration.
-if find "$REPO_ROOT/configs/apps" -type f \
-    \( -name '*.bak' -o -name '*.bak-*' -o -name '*.old' \) -print -quit | grep -q .; then
-    fail "Stale backup file found under configs/apps (the capture sanitizer deletes *.bak, *.bak-*, *.old)"
-fi
+backup_file=$(find "$REPO_ROOT/configs/apps" -type f \
+    \( -name '*.bak' -o -name '*.bak-*' -o -name '*.old' \) -print -quit || true)
+[[ -z "$backup_file" ]] || fail "Stale backup file found under configs/apps (the capture sanitizer deletes *.bak, *.bak-*, *.old)"
+
+log "Checking stray build artifacts"
+pycache_dir=$(find "$REPO_ROOT" -path "$REPO_ROOT/.git" -prune -o \
+    -path '*/.venv' -prune -o -type d -name __pycache__ -print -quit || true)
+[[ -z "$pycache_dir" ]] || fail "__pycache__ directory found: ${pycache_dir#"$REPO_ROOT/"}"
+pyc_file=$(find "$REPO_ROOT" -path "$REPO_ROOT/.git" -prune -o \
+    -path '*/.venv' -prune -o -type f -name '*.pyc' -print -quit || true)
+[[ -z "$pyc_file" ]] || fail "Compiled Python file found: ${pyc_file#"$REPO_ROOT/"}"
+stray_archive=$(find "$REPO_ROOT" -maxdepth 1 -type f -name '*.tar.gz' -print -quit || true)
+[[ -z "$stray_archive" ]] || fail "Stray archive at repository root: ${stray_archive#"$REPO_ROOT/"}"
 
 log "Checking secret-shaped content"
 secret_pattern="BEGIN (OPENSSH|RSA|EC|DSA) PRIVATE KEY|AKIA[0-9A-Z]{16}|Authorization:[[:space:]]*Bearer|(^|[^[:alnum:]])(password|passwd|api[_-]?key|access[_-]?token|client[_-]?secret)[[:space:]]*[:=][[:space:]]*[\"']?[^[:space:]\"']{8,}"

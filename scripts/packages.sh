@@ -53,9 +53,10 @@ repo_map() {
 
 # Explicit installs minus system repositories. Foreign packages have no
 # repository entry and are always user-managed.
-user_packages() {
+user_packages() (
     local map
     map=$(mktemp)
+    trap 'rm -f -- "$map"' EXIT
     repo_map >"$map"
     pacman -Qqe | LC_ALL=C sort -u | awk -F'\t' '
         NR == FNR { repo[$1] = $2; next }
@@ -65,8 +66,7 @@ user_packages() {
             print $1
         }
     ' "$map" -
-    rm -f -- "$map"
-}
+)
 
 # "<section>\t<package>" for every entry; comments and blanks stripped.
 section_stream() {
@@ -97,18 +97,26 @@ section_stream() {
     ' "$tiers_file"
 }
 
-cmd_export() {
-    local tmp users pending core_names
+cmd_export() (
+    local tmp=""
+    local tmpdir users pending core_names
     if [[ -e "$tiers_file" ]] && (( force == 0 )); then
         die "$tiers_file already exists; rerun with --force to rebuild it from the live system"
     fi
-    tmp=$(mktemp "$tiers_file.XXXXXX")
-    users=$(mktemp)
-    pending=$(mktemp)
-    core_names=$(mktemp)
+    tmpdir=$(mktemp -d)
+    users="$tmpdir/users"
+    pending="$tmpdir/pending"
+    core_names="$tmpdir/core-names"
+    cleanup_export() {
+        rm -rf -- "$tmpdir"
+        [[ -z "$tmp" ]] || rm -f -- "$tmp"
+        return 0
+    }
+    trap cleanup_export EXIT
     read_list "$core_list" | LC_ALL=C sort -u >"$core_names"
     user_packages >"$users"
     LC_ALL=C comm -23 "$users" "$core_names" >"$pending"
+    tmp=$(mktemp "$tiers_file.XXXXXX")
     {
         printf '# cachyos-packages.txt — 本机显式安装软件的分级清单\n'
         printf '#\n'
@@ -128,15 +136,23 @@ cmd_export() {
         printf '\n'
     } >"$tmp"
     mv -- "$tmp" "$tiers_file"
+    tmp=""
     log "Wrote $tiers_file: core $(wc -l <"$core_names"), pending $(wc -l <"$pending")"
-    rm -f -- "$users" "$pending" "$core_names"
-}
+)
 
-cmd_apply() {
-    local names missing tmp
+cmd_apply() (
+    local tmp=""
+    local tmpdir names missing
     [[ -f "$tiers_file" ]] || die "No tier list at $tiers_file; run scripts/packages.sh export first"
-    names=$(mktemp)
-    missing=$(mktemp)
+    tmpdir=$(mktemp -d)
+    names="$tmpdir/names"
+    missing="$tmpdir/missing"
+    cleanup_apply() {
+        rm -rf -- "$tmpdir"
+        [[ -z "$tmp" ]] || rm -f -- "$tmp"
+        return 0
+    }
+    trap cleanup_apply EXIT
     section_stream | awk -F'\t' '$1 == "core" { print $2 }' | LC_ALL=C sort -u >"$names"
     [[ -s "$names" ]] || die "## core section of $tiers_file is empty; refusing to write an empty core list"
     LC_ALL=C comm -23 "$names" <(read_list "$full_profile" | LC_ALL=C sort -u) >"$missing"
@@ -154,13 +170,13 @@ cmd_apply() {
         cat "$names"
     } >"$tmp"
     mv -- "$tmp" "$core_list"
+    tmp=""
     log "Wrote $(wc -l <"$names") core packages to packages/core.txt"
-    rm -f -- "$names" "$missing"
     if (( run_audit )); then
         log "Running scripts/audit.sh"
         bash "$REPO_ROOT/scripts/audit.sh"
     fi
-}
+)
 
 require_command pacman
 while (($#)); do

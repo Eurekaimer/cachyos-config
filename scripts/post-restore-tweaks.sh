@@ -81,7 +81,7 @@ apply_edp_scale() {
     log "eDP-1 scale $edp_scale appended to display.kdl"
     if ! (( DRY_RUN )) && wayland_live && command -v niri >/dev/null 2>&1; then
         sleep 1  # let niri's config watcher pick up the change
-        niri msg outputs 2>/dev/null | sed -n '6,8p' | grep -q "Scale: $edp_scale" \
+        grep -q "Scale: $edp_scale" < <(niri msg outputs 2>/dev/null | sed -n '6,8p') \
             || warn "niri did not report Scale: $edp_scale (reload or re-login may be needed)"
     fi
 }

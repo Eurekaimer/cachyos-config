@@ -131,7 +131,7 @@ if (( ! skip_toolchains )); then
     if command -v archlinux-java >/dev/null 2>&1; then
         if jdk_version=$(pacman -Q jdk-openjdk 2>/dev/null | awk '{print $2}' | cut -d. -f1) && [[ -n "$jdk_version" ]]; then
             jvm_env="java-${jdk_version}-openjdk"
-            if ! archlinux-java status | grep -Fq -- "${jvm_env} (default)"; then
+            if ! grep -Fq -- "${jvm_env} (default)" < <(archlinux-java status); then
                 run sudo archlinux-java set "$jvm_env"
             fi
         fi

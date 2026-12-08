@@ -37,8 +37,7 @@ EOF
 
 # Package names only: comments, group headers and blanks removed.
 profile_packages() {
-    local file=$1
-    sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$file" | LC_ALL=C sort -u
+    read_list "$1" | LC_ALL=C sort -u
 }
 
 profile_path() {
@@ -68,27 +67,30 @@ cmd_show() {
     cat -- "$file"
 }
 
-cmd_diff() {
+cmd_diff() (
     local a=$1
     local b=$2
-    local only_a
-    local only_b
-    local shared
-    local file_a file_b
+    local tmpdir
+    local file_a file_b shared
     file_a=$(profile_path "$a")
     file_b=$(profile_path "$b")
-    only_a=$(mktemp); only_b=$(mktemp)
-    profile_packages "$file_a" >"$only_a"
-    profile_packages "$file_b" >"$only_b"
+    tmpdir=$(mktemp -d)
+    # Subshell scope keeps the EXIT trap and its variables from outliving it.
+    cleanup_diff() {
+        rm -rf -- "$tmpdir"
+        return 0
+    }
+    trap cleanup_diff EXIT
+    profile_packages "$file_a" >"$tmpdir/only-a"
+    profile_packages "$file_b" >"$tmpdir/only-b"
     # comm must collate exactly like the LC_ALL=C sort in profile_packages.
-    shared=$(LC_ALL=C comm -12 "$only_a" "$only_b" | wc -l)
-    log "Only in $a (not installed by $b): $(LC_ALL=C comm -23 "$only_a" "$only_b" | wc -l)"
-    LC_ALL=C comm -23 "$only_a" "$only_b" | sed 's/^/  - /'
-    log "Only in $b (not installed by $a): $(LC_ALL=C comm -13 "$only_a" "$only_b" | wc -l)"
-    LC_ALL=C comm -13 "$only_a" "$only_b" | sed 's/^/  + /'
+    shared=$(LC_ALL=C comm -12 "$tmpdir/only-a" "$tmpdir/only-b" | wc -l)
+    log "Only in $a (not installed by $b): $(LC_ALL=C comm -23 "$tmpdir/only-a" "$tmpdir/only-b" | wc -l)"
+    LC_ALL=C comm -23 "$tmpdir/only-a" "$tmpdir/only-b" | sed 's/^/  - /'
+    log "Only in $b (not installed by $a): $(LC_ALL=C comm -13 "$tmpdir/only-a" "$tmpdir/only-b" | wc -l)"
+    LC_ALL=C comm -13 "$tmpdir/only-a" "$tmpdir/only-b" | sed 's/^/  + /'
     log "Shared by both: $shared"
-    rm -f -- "$only_a" "$only_b"
-}
+)
 
 cmd_use() {
     local name=$1 state_file

@@ -109,35 +109,6 @@ rewrite_captured_home() {
     [[ -n "$captured_home" && "$captured_home" != "$target_home" ]] || return 0
     (( DRY_RUN )) && { log "Would rewrite $captured_home to $target_home in managed text files"; return 0; }
 
-    python3 - "$target_home" "$captured_home" "$manifest" <<'PY'
-from pathlib import Path
-import sys
-
-target_home = Path(sys.argv[1])
-old = sys.argv[2].encode()
-new = sys.argv[1].encode()
-manifest = Path(sys.argv[3])
-
-# Dictionary definitions are data, not configuration, even when plain text.
-dictionary_root = target_home / ".config/koreader/data/dict"
-dictionary_resolved = dictionary_root.resolve()
-
-for raw in manifest.read_text(encoding="utf-8").splitlines():
-    relative = raw.split("#", 1)[0].strip()
-    if not relative:
-        continue
-    root = target_home / relative
-    paths = root.rglob("*") if root.is_dir() else (root,)
-    for path in paths:
-        if path == dictionary_root or dictionary_root in path.parents:
-            continue
-        if not path.is_file() or path.is_symlink():
-            continue
-        resolved = path.resolve()
-        if resolved == dictionary_resolved or dictionary_resolved in resolved.parents:
-            continue
-        data = path.read_bytes()
-        if b"\0" not in data and old in data:
-            path.write_bytes(data.replace(old, new))
-PY
+    python3 "$REPO_ROOT/scripts/lib/snapshot_tools.py" rewrite-home \
+        "$target_home" "$captured_home" "$manifest"
 }

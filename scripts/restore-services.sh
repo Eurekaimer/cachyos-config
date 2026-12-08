@@ -25,40 +25,33 @@ EOF
     shift
 done
 
-enable_system_unit() {
-    local unit=$1
-    if ! systemctl list-unit-files --no-legend "$unit" 2>/dev/null | awk '{print $1}' | grep -Fxq "$unit"; then
-        warn "System unit unavailable, skipped: $unit"
+enable_unit() {
+    local scope=$1 unit=$2
+    local -a list_command=(systemctl) enable_command=(sudo systemctl)
+    if [[ "$scope" == user ]]; then
+        list_command=(systemctl --user)
+        enable_command=(systemctl --user)
+    fi
+    if ! grep -Fxq -- "$unit" \
+        < <("${list_command[@]}" list-unit-files --no-legend "$unit" 2>/dev/null | awk '{print $1}'); then
+        warn "${scope^} unit unavailable, skipped: $unit"
         return 0
     fi
     if (( start_now )); then
-        run sudo systemctl enable --now "$unit"
+        run "${enable_command[@]}" enable --now "$unit"
     else
-        run sudo systemctl enable "$unit"
-    fi
-}
-
-enable_user_unit() {
-    local unit=$1
-    if ! systemctl --user list-unit-files --no-legend "$unit" 2>/dev/null | awk '{print $1}' | grep -Fxq "$unit"; then
-        warn "User unit unavailable, skipped: $unit"
-        return 0
-    fi
-    if (( start_now )); then
-        run systemctl --user enable --now "$unit"
-    else
-        run systemctl --user enable "$unit"
+        run "${enable_command[@]}" enable "$unit"
     fi
 }
 
 log "Restoring system service enablement"
 while IFS= read -r unit; do
-    enable_system_unit "$unit"
+    enable_unit system "$unit"
 done < <(read_list "$REPO_ROOT/packages/services/system.txt")
 
 log "Restoring user service enablement"
 while IFS= read -r unit; do
-    enable_user_unit "$unit"
+    enable_unit user "$unit"
 done < <(read_list "$REPO_ROOT/packages/services/user.txt")
 
 log "Service enablement restored"
