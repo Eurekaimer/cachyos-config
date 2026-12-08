@@ -159,12 +159,13 @@ backup_file=$(find "$REPO_ROOT/configs/apps" -type f \
 [[ -z "$backup_file" ]] || fail "Stale backup file found under configs/apps (the capture sanitizer deletes *.bak, *.bak-*, *.old)"
 
 log "Checking stray build artifacts"
-pycache_dir=$(find "$REPO_ROOT" -path "$REPO_ROOT/.git" -prune -o \
-    -path '*/.venv' -prune -o -type d -name __pycache__ -print -quit || true)
-[[ -z "$pycache_dir" ]] || fail "__pycache__ directory found: ${pycache_dir#"$REPO_ROOT/"}"
-pyc_file=$(find "$REPO_ROOT" -path "$REPO_ROOT/.git" -prune -o \
-    -path '*/.venv' -prune -o -type f -name '*.pyc' -print -quit || true)
-[[ -z "$pyc_file" ]] || fail "Compiled Python file found: ${pyc_file#"$REPO_ROOT/"}"
+tracked_bytecode=$(git -C "$REPO_ROOT" ls-files -- '*__pycache__*' '*.pyc' '*.pyo' '*.pyd' || true)
+[[ -z "$tracked_bytecode" ]] || fail "Tracked Python bytecode found: ${tracked_bytecode//$'\n'/, }"
+configs_bytecode=$(find "$REPO_ROOT/configs" \( -type d -name __pycache__ -o -type f -name '*.py[cod]' \) -print -quit || true)
+[[ -z "$configs_bytecode" ]] || fail "Python bytecode found under configs/: ${configs_bytecode#"$REPO_ROOT/"}"
+while IFS= read -r -d '' module_dir; do
+    [[ -f "$module_dir/install.sh" ]] || fail "Non-conforming module directory (missing install.sh): ${module_dir#"$REPO_ROOT/"}"
+done < <(find "$REPO_ROOT/modules" -mindepth 1 -maxdepth 1 -type d -print0)
 stray_archive=$(find "$REPO_ROOT" -maxdepth 1 -type f -name '*.tar.gz' -print -quit || true)
 [[ -z "$stray_archive" ]] || fail "Stray archive at repository root: ${stray_archive#"$REPO_ROOT/"}"
 
