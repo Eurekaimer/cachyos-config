@@ -139,31 +139,6 @@ map("i", "<CR>", function()
   return ok and pairs.cr() or "<CR>"
 end, { expr = true, desc = "确认补全或展开成对括号" })
 
--- Markdown plugins load by filetype; global guards keep their shortcuts predictable elsewhere.
-map("n", "<leader>mr", function()
-  if vim.bo.filetype ~= "markdown" then
-    vim.notify("Markdown 渲染只在 .md 文件中可用", vim.log.levels.INFO)
-    return
-  end
-  vim.cmd("RenderMarkdown toggle")
-end, { desc = "切换 Markdown 渲染" })
-map("n", "<leader>mi", function()
-  if vim.bo.filetype ~= "markdown" then
-    vim.notify("图片显示只在 .md 文件中可用", vim.log.levels.INFO)
-    return
-  end
-  local ok, image = pcall(require, "image")
-  if not ok then
-    vim.notify("image.nvim 仅在 Kitty 终端中启用", vim.log.levels.WARN)
-    return
-  end
-  if image.is_enabled() then
-    image.disable()
-  else
-    image.enable()
-  end
-end, { desc = "切换 Markdown 图片" })
-
 -- Switch windows with Ctrl and a direction key.
 map("n", "<C-h>", "<C-w>h", { desc = "左侧窗口" })
 map("n", "<C-j>", "<C-w>j", { desc = "下方窗口" })

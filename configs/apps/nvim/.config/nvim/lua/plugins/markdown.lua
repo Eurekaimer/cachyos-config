@@ -150,6 +150,9 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     ft = "markdown",
+    keys = {
+      { "<leader>mr", "<cmd>RenderMarkdown toggle<CR>", ft = "markdown", desc = "切换 Markdown 渲染" },
+    },
     config = function(_, opts)
       require("render-markdown.integ.lsp").completions = markdown_completions
       require("render-markdown").setup(opts)
@@ -168,6 +171,21 @@ return {
     -- handles ordinary images inside Markdown. `ImageReport` loads it on demand.
     cmd = { "ImageReport" },
     ft = "markdown",
+    keys = {
+      {
+        "<leader>mi",
+        function()
+          local image = require("image")
+          if image.is_enabled() then
+            image.disable()
+          else
+            image.enable()
+          end
+        end,
+        ft = "markdown",
+        desc = "切换 Markdown 图片",
+      },
+    },
     cond = function()
       return not vim.g.neovide and vim.env.KITTY_WINDOW_ID ~= nil
     end,

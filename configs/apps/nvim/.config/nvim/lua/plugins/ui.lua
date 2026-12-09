@@ -98,6 +98,7 @@ return {
         { "<leader>g", group = "Git" },
         { "<leader>m", group = "Markdown" },
         { "<leader>s", group = "保存/搜索/诊断" },
+        { "<leader>t", group = "终端/Typst" },
         { "<leader>w", group = "窗口" },
         { "<leader>T", group = "测试" },
       },

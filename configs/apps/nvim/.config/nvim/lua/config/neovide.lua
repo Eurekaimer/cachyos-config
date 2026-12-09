@@ -16,6 +16,7 @@ vim.g.neovide_opacity = 0.85
 vim.g.neovide_normal_opacity = 0.85
 
 vim.g.neovide_cursor_animation_length = 0.08
+vim.g.neovide_cursor_short_animation_length = 0.04
 vim.g.neovide_cursor_trail_size = 0.4
 vim.g.neovide_cursor_vfx_mode = "pixiedust"
 vim.g.neovide_cursor_vfx_opacity = 0.35

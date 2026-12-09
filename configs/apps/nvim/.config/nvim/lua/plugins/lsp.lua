@@ -8,8 +8,8 @@ local servers = {
   "ts_ls",
 }
 
--- clangd is provided by the system rather than installed again by Mason.
-local system_servers = { "clangd" }
+-- clangd and tinymist are provided by the system rather than installed again by Mason.
+local system_servers = { "clangd", "tinymist" }
 
 -- Mason installs these, but nvim-jdtls starts the Java server itself so that its
 -- JDT-specific commands and code-action extensions are available (plugins/java.lua).
@@ -132,23 +132,28 @@ return {
         automatic_enable = false,
       })
 
-      local all_servers = vim.list_extend(vim.deepcopy(servers), system_servers)
-      for _, server in ipairs(all_servers) do
-        local config = {}
-        if server == "lua_ls" then
-          config.settings = {
-            Lua = {
-              diagnostics = { globals = { "vim", "Snacks" } },
-              runtime = { version = "LuaJIT" },
-              telemetry = { enable = false },
-              workspace = {
-                checkThirdParty = false,
-                library = { vim.env.VIMRUNTIME },
-              },
+      local server_settings = {
+        lua_ls = {
+          Lua = {
+            diagnostics = { globals = { "vim", "Snacks" } },
+            runtime = { version = "LuaJIT" },
+            telemetry = { enable = false },
+            workspace = {
+              checkThirdParty = false,
+              library = { vim.env.VIMRUNTIME },
             },
-          }
-        end
-        vim.lsp.config(server, config)
+          },
+        },
+        tinymist = {
+          -- Export a PDF beside the source on every edit.
+          exportPdf = "onType",
+          outputPath = "$root/$dir/$name",
+        },
+      }
+
+      for _, server in ipairs(vim.list_extend(vim.deepcopy(servers), system_servers)) do
+        local settings = server_settings[server]
+        vim.lsp.config(server, settings and { settings = settings } or {})
         vim.lsp.enable(server)
       end
     end,

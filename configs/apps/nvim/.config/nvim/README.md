@@ -34,6 +34,7 @@ nvim
 | 当前文件关键词补全或 snippet 前进 / 后退 | `<Tab>` / `<S-Tab>` |
 | 跳出 `()` / `[]` / `{}` | `<C-Tab>`（终端备用：`<M-l>`） |
 | Markdown 渲染 / Markdown 普通图片开关 | `<leader>mr` / `<leader>mi` |
+| Typst 实时预览 / 同步光标 / 光标跟随 | `<leader>tp` / `<leader>ts` / `<leader>tf` |
 | 最近测试 / 当前文件测试 / 结果树 | `<leader>Tn` / `<leader>Tf` / `<leader>Ts` |
 
 完整键位见[快捷键参考](docs/keymaps.md)。
@@ -48,7 +49,8 @@ init.lua
 
 | 职责 | 文件 |
 |---|---|
-| 显示、缩进、剪贴板、Neovide 参数 | `lua/config/options.lua` |
+| 显示、缩进、剪贴板 | `lua/config/options.lua` |
+| Neovide 图形前端参数 | `lua/config/neovide.lua` |
 | 通用键位、Tab/Enter 调度 | `lua/config/keymaps.lua` |
 | 光标恢复、输入法、文件同步 | `lua/config/autocmds.lua` |
 | 状态栏字符数缓存 | `lua/config/statusline.lua` |
@@ -58,6 +60,7 @@ init.lua
 | Treesitter 与括号层级配色 | `lua/plugins/syntax.lua` |
 | Mason、通用 LSP 与补全 / Java 客户端 | `lua/plugins/lsp.lua` / `java.lua` |
 | Markdown 渲染、图片与 callout 补全 | `lua/plugins/markdown.lua` |
+| Typst 实时预览（Zen Browser + 系统 `tinymist`） | `lua/plugins/typst.lua` |
 | 数学与 callout 片段定义 / 刷题 | `lua/snippets/markdown.lua` / `lua/plugins/leetcode.lua` |
 | 题库内 Hot100、题单界面、存储与在线导入 | `lua/config/leetcode_{hot100,lists,list_store,list_import}.lua` |
 | Java/Python/Go/Rust 测试、结果树与输出 | `lua/plugins/testing.lua` |
@@ -83,17 +86,7 @@ init.lua
 - 修改 Lua 配置后重启 Neovim。不要把 `:source $MYVIMRC` 当作完整重载：Lua 模块会缓存，事件与插件也有自己的状态。
 - 当前行为包含**自动写盘**，不只是持久化撤销；开关在 `lua/plugins/editing.lua`。Markdown 允许自动下载远程图片，阅读不可信文档时留意网络请求。
 
-### 本次整理与配置控制
-
-- 按选择移除 Vim 练习游戏；其他现有功能保留。
-- Conform 替换旧的 clang-format 插件；保留 `<leader>cF` 文件/选区格式化及项目样式优先策略，不新增保存时格式化。
-- neotest 仅接入 Java/Python/Go/Rust；复用现有 Treesitter/plenary，新增 nio 与四个适配器，不添加 DAP。Rust runner 安装在 `~/.cargo/bin/cargo-nextest`，Java JUnit runner 位于 Neovim 数据目录。
-- 光标拖尾只把 `lua/plugins/ui.lua` 的 `time_interval` 调为 `10`；原动力学参数不变，改回 `17` 可恢复原刷新间隔。
-- 主题只保留定制配色与主题选择，省略与插件默认值相同的样式选项；Markdown 移除未安装补全插件的浮窗忽略项，保留图片下载/JPEG/callout 的兼容处理。
-- Snacks、Aerial、which-key、括号层级配色、自动保存、LuaSnip、Java 与刷题功能保留；未额外添加 Gitsigns、mini.ai 或 TODO 插件。
-- 增减功能直接编辑 `lua/plugins/` 中对应规格；删除插件时一并清理键位、依赖和文档。确认后用 `:Lazy clean` 清理不再引用的安装目录，不必清空整个 Neovim 数据目录。
-
-备份仓库：`~/Documents/GitHub/cachyos-config/`。Neovim 唯一副本为
+备份仓库：`~/Documents/Github/cachyos-config/`。Neovim 唯一副本为
 `configs/apps/nvim/.config/nvim/`（没有生成镜像），路径清单由
 `configs/apps/nvim/paths` 与 `manifests/home-paths.txt` 管理。
 同步时保持该目录与 `~/.config/nvim/` 一致，包括 `docs/`、`lua/`、`lazy-lock.json`
