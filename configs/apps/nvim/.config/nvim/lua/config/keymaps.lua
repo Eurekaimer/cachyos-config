@@ -68,7 +68,18 @@ local function skip_string_or_comment()
   return syntax:find("string", 1, true) ~= nil or syntax:find("comment", 1, true) ~= nil
 end
 
-local function jump_out_of_bracket()
+local jump_cmd = "<Cmd>lua require('config.keymaps').jump_out_of_bracket()<CR>"
+
+local function jump_out_of_bracket(accepted)
+  if accepted and vim.snippet.active() then
+    -- Native expansion queues Select-mode keys after CompleteDone.
+    vim.api.nvim_feedkeys(vim.keycode(jump_cmd), "n", false)
+    return
+  end
+  if vim.fn.mode() == "s" then
+    vim.api.nvim_feedkeys(vim.keycode("<Esc>i" .. jump_cmd), "in", false)
+    return
+  end
   local target
   for _, pair in ipairs(bracket_pairs) do
     local pos = vim.fn.searchpairpos(pair[1], "", pair[2], "cnW", skip_string_or_comment, 0, 50)
@@ -76,17 +87,22 @@ local function jump_out_of_bracket()
       target = pos
     end
   end
-  -- Accept the displayed candidate and close its menu before moving the cursor.
-  local accept = vim.fn.pumvisible() == 1 and "<C-y>" or ""
   if target then
     -- Search columns are one-based; that same number is just past the ASCII closer.
-    return accept .. ("<Cmd>lua vim.api.nvim_win_set_cursor(0, {%d, %d})<CR>"):format(target[1], target[2])
+    vim.api.nvim_win_set_cursor(0, target)
   end
-  return accept
 end
 
-map("i", "<C-Tab>", jump_out_of_bracket, { expr = true, silent = true, desc = "跳出当前括号" })
-map("i", "<M-l>", jump_out_of_bracket, { expr = true, silent = true, desc = "跳出当前括号（终端备用键）" })
+local function accept_and_jump()
+  -- Acceptance can change the text, so search only after CompleteDone.
+  if vim.fn.pumvisible() == 1 then
+    return "<C-y><Cmd>lua require('config.keymaps').jump_out_of_bracket(true)<CR>"
+  end
+  return jump_cmd
+end
+
+map("i", "<C-Tab>", accept_and_jump, { expr = true, silent = true, desc = "跳出当前括号" })
+map("i", "<M-l>", accept_and_jump, { expr = true, silent = true, desc = "跳出当前括号（终端备用键）" })
 
 -- A run of empty quote lines (`>` with nothing after it) is how an Obsidian
 -- callout ends. Pressing <Enter> on one collapses the whole run into a single
@@ -159,4 +175,4 @@ map("v", "K", ":move '<-2<CR>gv=gv", { desc = "选区上移" })
 map("v", "<", "<gv", { desc = "减少缩进" })
 map("v", ">", ">gv", { desc = "增加缩进" })
 
-return { collapse_quote_run = collapse_quote_run }
+return { collapse_quote_run = collapse_quote_run, jump_out_of_bracket = jump_out_of_bracket }

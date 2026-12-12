@@ -15,6 +15,70 @@ local system_servers = { "clangd", "tinymist" }
 -- JDT-specific commands and code-action extensions are available (plugins/java.lua).
 local plugin_managed_servers = { "jdtls" }
 
+-- Only reuse a closer when the candidate needs exactly one unmatched final ')'.
+local function unmatched_closer(text)
+  if text:sub(-1) ~= ")" or text:find("[\r\n'\"`\\#]") or text:find("//", 1, true)
+    or text:find("/*", 1, true) or text:find("--", 1, true) then
+    return false
+  end
+  local depth = 0
+  for i = 1, #text - 1 do
+    local byte = text:byte(i)
+    if byte == 40 then -- (
+      depth = depth + 1
+    elseif byte == 41 then -- )
+      depth = depth - 1
+      if depth < 0 then
+        return false
+      end
+    end
+  end
+  return depth == 0
+end
+
+local function convert_completion(item)
+  local edit = item.textEdit
+  local insertion = edit and edit.newText or (item.insertText ~= "" and item.insertText)
+  local text = insertion or item.label
+  local snippet = item.insertTextFormat == 2 and insertion
+  local stop = snippet and (text:match("%$0$") or text:match("%${0}$")) or ""
+  local last = #text - #stop
+  if text:sub(last, last) ~= ")" then
+    return {}
+  end
+  local col = vim.api.nvim_win_get_cursor(0)[2] + 1
+  if vim.api.nvim_get_current_line():sub(col, col) ~= ")" then
+    return {}
+  end
+
+  local body = text:sub(1, last)
+  if snippet then
+    -- Strip only simple tabstops for inspection. Reject nested defaults, choices and transforms.
+    body = body:gsub("%${%d+:([^${}()|/]*)}", "%1"):gsub("%${%d+}", ""):gsub("%$%d+", "")
+    if body:find("$", 1, true) or text:find("%${[^}]*%$") then
+      return {}
+    end
+  end
+  if not unmatched_closer(body) then
+    return {}
+  end
+
+  local corrected = text:sub(1, last - 1) .. stop
+  if not snippet then
+    return { word = corrected }
+  end
+  -- CompleteDone expands the original item, not the menu's preview word.
+  if edit then
+    edit.newText = corrected
+  else
+    item.insertText = corrected
+  end
+  if item.label == body then
+    return { word = body:sub(1, -2) }
+  end
+  return {}
+end
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -84,7 +148,10 @@ return {
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client and client:supports_method("textDocument/completion") then
-            vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+            vim.lsp.completion.enable(true, client.id, args.buf, {
+              autotrigger = true,
+              convert = convert_completion,
+            })
           end
 
           -- jdtls re-indents on `;`, `}` and newline, so Java keeps its shape while
