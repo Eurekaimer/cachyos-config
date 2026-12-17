@@ -36,6 +36,7 @@
 | Pi（pi coding agent） | `configs/apps/pi/` | `.pi/agent/settings.json`、`.pi/agent/models-store.json`、`.pi/agent/npm/package.json` |
 | Shell | `configs/apps/shell/` | `.zshrc`、`.zshenv`、`.bashrc`、`.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
+| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — 从桌面启动时使用本机 Clash 代理访问 Steam 社区。需完全退出 Steam 后重新启动。 |
 | Wallpapers（壁纸） | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
 | XDG 用户目录 | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`、`.config/user-dirs.locale` |

@@ -228,6 +228,7 @@ means upstream code that must stay untouched.
 | pi | `.pi/agent/settings.json`, `.pi/agent/models-store.json`, `.pi/agent/npm/package.json` | all three | `auth.json`, `agent/sessions/`, `npm/node_modules/` | `auth.json` holds live OAuth tokens and an API key and is deleted by `sanitize.sh`; `deviceId` is stripped from `settings.json` as a machine identifier; the npm tree is a declaration only, never vendored; `audit.sh` rejects any other `.pi` content |
 | shell | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile` | all | — | Values of `*KEY*`/`*TOKEN*`/`*SECRET*`/`*PASSWORD*` exports are blanked; variable names stay so a restore reproduces the structure. `.zshenv` is captured because every zsh invocation reads it and it is where agent API keys are exported |
 | starship | `.config/starship.toml` | yes | — | — |
+| steam | `.local/share/applications/steam.desktop` | `Exec=` overrides | — | Keep the main entry and all desktop actions in sync with the local Clash proxy. Preserve `%U` and the action URLs when refreshing from the `multilib/steam` package. |
 | wallpapers | `Pictures/Wallpapers/` | images | — | `.comments/` metadata is runtime state; `sync-sddm-theme.sh` copies one into the SDDM theme |
 | wechat | `.local/share/applications/wechat.desktop` | yes | — | — |
 | xdg-user-dirs | `.config/user-dirs.dirs`, `.config/user-dirs.locale` | both | — | Renaming directories on an old install is a manual step; no script rewrites XDG dirs |
@@ -236,6 +237,17 @@ means upstream code that must stay untouched.
 | zen | `.config/zen/profiles.ini`, `.config/zen/<profile>/prefs.js`, `.config/zen/<profile>/zen-themes.json` | `prefs.js` (filtered) | `zen-themes.json` | Stage only these three files in a 0700 temporary directory. `sanitize_zen_config` filters preferences to an allowlist and rewrites `profiles.ini` to one default profile before updating the snapshot. If Zen generates a new profile path, update `paths`; never capture raw preferences, bookmarks, history, cookies, logins, sessions or extension storage. Both profiles install the core-protected `zen-browser-bin`, available from the `cachyos` repository without an AUR build. It supplies `zen.desktop` and the `zen-browser` launcher. |
 
 ## Common traps and how they are handled
+
+- **Steam Community times out only from the desktop launcher.** On this
+  machine, `steamwebhelper` launched from the desktop lacked proxy variables
+  and stalled in `SYN-SENT` on a direct connection. Starting `steam` from a
+  terminal with the proxy environment loaded the profile. The user desktop
+  entry sets both cases of `http_proxy`, `https_proxy`, `all_proxy` and
+  `no_proxy` via `/usr/bin/env`, without requiring TUN or a session-wide change.
+  Steam children can inherit these variables. If Clash's mixed port changes,
+  update every `Exec=` line to match the terminal and recapture the override.
+  Fully exit Steam before testing a desktop launch: an existing client keeps
+  its original environment. Never capture Steam account data or caches.
 
 - **`local a=$1 b="$a/…"` is broken in bash.** All names are declared unset
   before any assignment runs, so `b` sees an empty `a` and `set -u` kills the

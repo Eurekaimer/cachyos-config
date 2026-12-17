@@ -41,6 +41,7 @@
 .local/bin/niri-stack-column
 .local/bin/niri-wallpaper-sync
 .local/share/applications/neovim-markdown.desktop
+.local/share/applications/steam.desktop
 .local/share/applications/wechat.desktop
 .local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js
 .local/share/niri/hotkeys-zh.txt

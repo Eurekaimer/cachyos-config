@@ -39,6 +39,7 @@ install tree in between.
 | Pi | `configs/apps/pi/` | `.pi/agent/settings.json`, `.pi/agent/models-store.json`, `.pi/agent/npm/package.json` |
 | Shell | `configs/apps/shell/` | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
+| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — desktop launches use the local Clash proxy for Steam Community. Fully exit Steam before relaunching. |
 | Wallpapers | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
 | XDG user dirs | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`, `.config/user-dirs.locale` |
