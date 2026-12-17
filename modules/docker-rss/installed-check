@@ -1,0 +1,5 @@
+$HOME/.local/bin/rss-read
+$HOME/.config/systemd/user/rss-proxy.socket
+$HOME/.config/systemd/user/rss-proxy.service
+$HOME/.config/systemd/user/rss-custom-feeds.service
+$HOME/.config/systemd/user/rss-custom-feeds.timer

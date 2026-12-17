@@ -175,12 +175,15 @@ secret_pattern="BEGIN (OPENSSH|RSA|EC|DSA) PRIVATE KEY|AKIA[0-9A-Z]{16}|Authoriz
 # default. Tolerate exactly that value; user overrides live in
 # script-opts/uosc.conf and stay fully scanned, as does everything else.
 uosc_public_key="b0rd16N0bp7DETMpO4pYZwIqmQkZbYQr"
+# A template value that is nothing but an ${ENV_VAR} reference is not a secret.
+env_ref_value='^[^:]+:[0-9]+:[[:space:]]*[^:=]*(password|passwd|api[_-]?key|access[_-]?token|client[_-]?secret)[[:space:]]*[:=][[:space:]]*["'"'"']?\$\{[A-Za-z_][A-Za-z0-9_]*\}["'"'"']?[[:space:]]*$'
 while IFS= read -r match; do
     [[ -n "$match" ]] || continue
     fail "Potential secret: ${match#"$REPO_ROOT/"}"
 done < <(grep -RInE -i --exclude='audit.sh' --exclude='PolkitWindow.qml' --exclude-dir='.git' --exclude-dir='.venv' --exclude-dir='__pycache__' --binary-files=without-match "$secret_pattern" "$REPO_ROOT" \
     | grep -vF -- "$uosc_public_key" \
-    | grep -viE '^[^:]+:[0-9]+:[[:space:]]*api[_-]?key:[[:space:]]*[A-Z][A-Z0-9_]{7,}[[:space:]]*$' || true)
+    | grep -viE '^[^:]+:[0-9]+:[[:space:]]*api[_-]?key:[[:space:]]*[A-Z][A-Z0-9_]{7,}[[:space:]]*$' \
+    | grep -viE -- "$env_ref_value" || true)
 
 log "Checking escaping symlinks"
 while IFS= read -r -d '' link; do

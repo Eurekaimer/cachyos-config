@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<opml xmlns:miniflux="https://miniflux.app/opml" version="2.0">
+    <head>
+        <title>Miniflux</title>
+    </head>
+    <body>
+        <outline text="AI · 研究与技术博客">
+            <outline title="Andrej Karpathy" text="Andrej Karpathy" xmlUrl="https://karpathy.github.io/feed.xml" htmlUrl="https://karpathy.github.io/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Anthropic Engineering" text="Anthropic Engineering" xmlUrl="http://rsshub:1200/anthropic/engineering" htmlUrl="https://www.anthropic.com/engineering" type="rss" />
+            <outline title="Apache TVM Blog (陈天奇团队)" text="Apache TVM Blog (陈天奇团队)" xmlUrl="https://tvm.apache.org/feed.xml" htmlUrl="https://tvm.apache.org/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="DeepSeek 官方动态" text="DeepSeek 官方动态" xmlUrl="http://rsshub:1200/deepseek/news" htmlUrl="https://api-docs.deepseek.com/zh-cn/news" type="rss" />
+            <outline title="Ilya Sutskever (@ilyasut · X)" text="Ilya Sutskever (@ilyasut · X)" xmlUrl="http://rsshub:1200/twitter/user/ilyasut/exclude_replies_rts" htmlUrl="https://x.com/ilyasut" description="SSI @SSI - Powered by RSSHub" type="rss" />
+            <outline title="Interconnects · Nathan Lambert" text="Interconnects · Nathan Lambert" xmlUrl="https://www.interconnects.ai/feed" htmlUrl="https://www.interconnects.ai/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Jason Wei" text="Jason Wei" xmlUrl="https://www.jasonwei.net/blog?format=rss" htmlUrl="https://www.jasonwei.net/blog/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Jay Alammar · Language Models" text="Jay Alammar · Language Models" xmlUrl="https://newsletter.languagemodels.co/feed" htmlUrl="https://newsletter.languagemodels.co/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Kimi Research Blog" text="Kimi Research Blog" xmlUrl="http://rsshub:1200/kimi/blog" htmlUrl="https://www.kimi.com/blog/" type="rss" />
+            <outline title="LMSYS / SGLang Blog" text="LMSYS / SGLang Blog" xmlUrl="http://rsshub:1200/lmsys/blog" htmlUrl="https://lmsys.org/blog/" type="rss" />
+            <outline title="Lil’Log · Lilian Weng" text="Lil’Log · Lilian Weng" xmlUrl="https://lilianweng.github.io/index.xml" htmlUrl="https://lilianweng.github.io/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Neel Nanda" text="Neel Nanda" xmlUrl="https://www.neelnanda.io/blog?format=rss" htmlUrl="https://www.neelnanda.io/blog" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="OpenAI Developer Blog" text="OpenAI Developer Blog" xmlUrl="http://rsshub:1200/openai/developers/blog" htmlUrl="https://developers.openai.com/blog/" type="rss" />
+            <outline title="Rich S. Sutton · Incomplete Ideas" text="Rich S. Sutton · Incomplete Ideas" xmlUrl="http://web:8080/feeds/rich-sutton.xml" htmlUrl="http://www.incompleteideas.net/" description="Incomplete Ideas (blog) essays by Richard S. Sutton" type="rss" />
+            <outline title="Sebastian Raschka · Ahead of AI" text="Sebastian Raschka · Ahead of AI" xmlUrl="https://magazine.sebastianraschka.com/feed" htmlUrl="https://magazine.sebastianraschka.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Tri Dao (FlashAttention / Mamba)" text="Tri Dao (FlashAttention / Mamba)" xmlUrl="https://tridao.me/feed.xml" htmlUrl="https://tridao.me/" description="Homepage of Tri Dao." miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Yang Song" text="Yang Song" xmlUrl="https://yang-song.net/feed.xml" htmlUrl="https://yang-song.net/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Yoshua Bengio" text="Yoshua Bengio" xmlUrl="https://yoshuabengio.org/en/feed" htmlUrl="https://yoshuabengio.org/en" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="vLLM Official Blog" text="vLLM Official Blog" xmlUrl="https://vllm.ai/blog/rss.xml" htmlUrl="https://vllm.ai/blog" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="周弈帆" text="周弈帆" xmlUrl="https://zhouyifan.net/atom.xml" htmlUrl="https://zhouyifan.net/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="李沐 · Mu Li (@mli65 · X)" text="李沐 · Mu Li (@mli65 · X)" xmlUrl="http://rsshub:1200/twitter/user/mli65/exclude_replies_rts" htmlUrl="https://x.com/mli65" description="Cofounder of BosonAI - Powered by RSSHub" type="rss" />
+            <outline title="李沐 · 跟李沐学AI (Bilibili)" text="李沐 · 跟李沐学AI (Bilibili)" xmlUrl="http://rsshub:1200/bilibili/user/video/1567748478" htmlUrl="https://space.bilibili.com/1567748478" description="跟李沐学AI 的 bilibili 空间 - Powered by RSSHub" type="rss" />
+            <outline title="瓜瓜没有瓜子" text="瓜瓜没有瓜子" xmlUrl="https://feed.cnblogs.com/blog/u/788197/rss/" htmlUrl="https://www.cnblogs.com/Meloniala/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="知乎专栏 · AMD开发者中心" text="知乎专栏 · AMD开发者中心" xmlUrl="http://rsshub:1200/zhihu/zhuanlan/c_1378355527672610816" htmlUrl="https://www.zhihu.com/column/c_1378355527672610816" description="知乎专栏-AMD开发者中心 - Powered by RSSHub" type="rss" />
+            <outline title="科学空间 · 苏剑林" text="科学空间 · 苏剑林" xmlUrl="https://spaces.ac.cn/feed" htmlUrl="https://spaces.ac.cn/" miniflux:fetchViaProxy="true" type="rss" />
+        </outline>
+        <outline text="动漫与文艺">
+            <outline title="Ave Lilium Translations" text="Ave Lilium Translations" xmlUrl="https://avelilium.com/feed/" htmlUrl="https://avelilium.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Manlyflower Translations" text="Manlyflower Translations" xmlUrl="https://manlyflower.com/feed/" htmlUrl="https://manlyflower.com/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="iblog" text="iblog" xmlUrl="https://iblog.ren/index.xml" htmlUrl="https://iblog.ren/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="京吹学报" text="京吹学报" xmlUrl="https://hibikilogy.github.io/feed.xml" htmlUrl="https://hibikilogy.github.io/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="慶應義塾大学 SF研究会" text="慶應義塾大学 SF研究会" xmlUrl="https://note.com/keio_sf/rss" htmlUrl="https://note.com/keio_sf" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="東京大学百合愛好会" text="東京大学百合愛好会" xmlUrl="https://note.com/utokyo_yuri/rss" htmlUrl="https://note.com/utokyo_yuri" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="米泽穗信 · 灰色研究" text="米泽穗信 · 灰色研究" xmlUrl="http://pandreamium.sblo.jp/index.rdf" htmlUrl="http://pandreamium.sblo.jp/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="羽田宇佐 (@hane_haneusa · X)" text="羽田宇佐 (@hane_haneusa · X)" xmlUrl="http://rsshub:1200/twitter/user/hane_haneusa/exclude_replies_rts" htmlUrl="https://x.com/hane_haneusa" description="「週に一度クラスメイトを買う話」11巻＋画集＆新作2027年2月発売予定。コミカライズはヤンチャンWebで連載中。【このラノ】2027年文庫部門5位、2026年文庫17位、2025年文庫14位、2024年文庫9位＆新作7位【つぎラノ】2024年文庫部門4位、2023年文庫8位 #週クラ - Powered by RSSHub" type="rss" />
+            <outline title="週に一度クラスメイトを買う話 (Kakuyomu)" text="週に一度クラスメイトを買う話 (Kakuyomu)" xmlUrl="http://rsshub:1200/kakuyomu/works/1177354054894027232" htmlUrl="https://kakuyomu.jp/works/1177354054894027232" description="脱がした方、舐めて。――週に一回、私は彼女に命令する。 - Powered by RSSHub" type="rss" />
+        </outline>
+        <outline text="工程、Linux 与数学">
+            <outline title="Arch Linux News" text="Arch Linux News" xmlUrl="https://archlinux.org/feeds/news/" htmlUrl="https://archlinux.org/news/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Brendan Gregg" text="Brendan Gregg" xmlUrl="https://www.brendangregg.com/blog/rss.xml" htmlUrl="https://www.brendangregg.com/blog/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Cloudflare Engineering" text="Cloudflare Engineering" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Donald E. Knuth · Recent News" text="Donald E. Knuth · Recent News" xmlUrl="http://web:8080/feeds/donald-knuth.xml" htmlUrl="https://www-cs-faculty.stanford.edu/~knuth/news.html" description="Recent News from Donald E. Knuth's Stanford Home Page" type="rss" />
+            <outline title="Doraemonzzz" text="Doraemonzzz" xmlUrl="https://doraemonzzz.com/atom.xml" htmlUrl="https://doraemonzzz.com/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Eddie's Blog" text="Eddie's Blog" xmlUrl="https://eddie.codes/rss.xml" htmlUrl="https://eddie.codes/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Gilles Castel" text="Gilles Castel" xmlUrl="https://castel.dev/rss.xml" htmlUrl="https://castel.dev/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="LWN.net" text="LWN.net" xmlUrl="https://lwn.net/headlines/rss" htmlUrl="https://lwn.net/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Terence Tao" text="Terence Tao" xmlUrl="https://terrytao.wordpress.com/feed/" htmlUrl="https://terrytao.wordpress.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Zorch's Blog" text="Zorch's Blog" xmlUrl="https://zorchp.github.io/feed.xml" htmlUrl="https://zorchp.github.io/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="torsor" text="torsor" xmlUrl="https://feed.cnblogs.com/blog/u/176094/rss/" htmlUrl="https://www.cnblogs.com/torsor/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="姜绍彬" text="姜绍彬" xmlUrl="https://shaobin-jiang.github.io/blog/index.xml" htmlUrl="https://shaobin-jiang.github.io/blog/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="水阙" text="水阙" xmlUrl="https://guyueshui.github.io/index.xml" htmlUrl="https://guyueshui.github.io/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="美团技术团队" text="美团技术团队" xmlUrl="https://tech.meituan.com/feed/" htmlUrl="https://tech.meituan.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="苏州老王" text="苏州老王" xmlUrl="https://feed.cnblogs.com/blog/u/798277/rss/" htmlUrl="https://www.cnblogs.com/suzhoulaowang/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+        </outline>
+        <outline text="独立博客">
+            <outline title="Arthals' ink" text="Arthals' ink" xmlUrl="https://arthals.ink/rss.xml" htmlUrl="https://arthals.ink/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Chongxi の咖啡屋" text="Chongxi の咖啡屋" xmlUrl="https://xice.cx/rss.xml" htmlUrl="https://xice.cx/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Frederick" text="Frederick" xmlUrl="https://frederick2313072.github.io/index.xml" htmlUrl="https://frederick2313072.github.io/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Miku の极光星" text="Miku の极光星" xmlUrl="https://blog.sotkg.com/atom.xml" htmlUrl="https://blog.sotkg.com/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Monolith" text="Monolith" xmlUrl="https://monolith-client.pages.dev/rss.xml" htmlUrl="https://monolith-client.pages.dev/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Morethan 小站" text="Morethan 小站" xmlUrl="https://morethan987.github.io/blog/index.xml" htmlUrl="https://morethan987.github.io/blog/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="This Cute World" text="This Cute World" xmlUrl="https://thiscute.world/index.xml" htmlUrl="https://thiscute.world/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Wcowin's Blog" text="Wcowin's Blog" xmlUrl="https://wcowin.work/feed_rss_created.xml" htmlUrl="https://wcowin.work/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Yon Zilch" text="Yon Zilch" xmlUrl="https://blog.yon.im/atom.xml" htmlUrl="https://blog.yon.im/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="帕琪的小屋" text="帕琪的小屋" xmlUrl="https://pakiknowledge.pages.dev/index.xml" htmlUrl="https://pakiknowledge.pages.dev/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="杂谈by立行" text="杂谈by立行" xmlUrl="https://zj1123581321.com/index.xml" htmlUrl="https://zj1123581321.com/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="椒盐豆豉" text="椒盐豆豉" xmlUrl="https://blog.douchi.space/index.xml" htmlUrl="https://blog.douchi.space/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="纸鹿摸鱼处" text="纸鹿摸鱼处" xmlUrl="https://blog.zhilu.site/atom.xml" htmlUrl="https://blog.zhilu.site/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="霞の葉間" text="霞の葉間" xmlUrl="https://kasuha.com/rss.xml" htmlUrl="https://kasuha.com/" miniflux:fetchViaProxy="true" type="rss" />
+        </outline>
+        <outline text="系统与分布式">
+            <outline title="A. Jesse Jiryu Davis" text="A. Jesse Jiryu Davis" xmlUrl="https://emptysqua.re/blog/index.xml" htmlUrl="https://emptysqua.re/blog/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="ACM SIGOPS" text="ACM SIGOPS" xmlUrl="https://www.sigops.org/feed/" htmlUrl="https://www.sigops.org/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Aphyr · Kyle Kingsbury (Jepsen)" text="Aphyr · Kyle Kingsbury (Jepsen)" xmlUrl="https://aphyr.com/posts.atom" htmlUrl="https://aphyr.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Arnon Rotem-Gal-Oz" text="Arnon Rotem-Gal-Oz" xmlUrl="https://arnon.me/category/blog/feed/" htmlUrl="https://arnon.me/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Marc Brooker · AWS 分布式系统" text="Marc Brooker · AWS 分布式系统" xmlUrl="https://brooker.co.za/blog/rss.xml" htmlUrl="https://brooker.co.za/blog/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Martin Kleppmann" text="Martin Kleppmann" xmlUrl="https://feeds.feedburner.com/martinkl?format=xml" htmlUrl="https://martin.kleppmann.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Matt Faulkner" text="Matt Faulkner" xmlUrl="https://mfaulk.github.io/feed.xml" htmlUrl="https://mfaulk.github.io/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Murat Demirbas · 分布式论文精读" text="Murat Demirbas · 分布式论文精读" xmlUrl="https://muratbuffalo.blogspot.com/feeds/posts/default" htmlUrl="https://muratbuffalo.blogspot.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="P3TERX ZONE" text="P3TERX ZONE" xmlUrl="https://p3terx.com/feed/" htmlUrl="https://p3terx.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Phil Eaton · 系统与数据库" text="Phil Eaton · 系统与数据库" xmlUrl="https://notes.eatonphil.com/rss.xml" htmlUrl="https://notes.eatonphil.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Red Tomato" text="Red Tomato" xmlUrl="https://tech.aufomm.com/atom.xml" htmlUrl="https://tech.aufomm.com/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Stephen Brennan" text="Stephen Brennan" xmlUrl="https://brennan.io/blog/rss.xml" htmlUrl="https://brennan.io/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="The Paper Trail" text="The Paper Trail" xmlUrl="https://www.the-paper-trail.org/index.xml" htmlUrl="https://www.the-paper-trail.org/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="Vanilla Beauty" text="Vanilla Beauty" xmlUrl="https://vanilla-beauty.github.io/atom.xml" htmlUrl="https://vanilla-beauty.github.io/" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="bitbili" text="bitbili" xmlUrl="https://bitbili.net/feeds/rss.xml" htmlUrl="https://bitbili.net/" miniflux:crawler="true" miniflux:fetchViaProxy="true" type="rss" />
+            <outline title="知乎专栏 · NPU全流程设计笔记" text="知乎专栏 · NPU全流程设计笔记" xmlUrl="http://rsshub:1200/zhihu/zhuanlan/c_1884673243505484052" htmlUrl="https://www.zhihu.com/column/c_1884673243505484052" description="知乎专栏-NPU全流程设计笔记 - Powered by RSSHub" type="rss" />
+        </outline>
+    </body>
+</opml>

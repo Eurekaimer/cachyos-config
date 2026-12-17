@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RSS_DIR="${HOME:?}/Services/rss"
+URL_BASE="http://127.0.0.1:8081"
+
+if [[ -f "$RSS_DIR/.env" ]]; then
+  PORT="$(awk -F= '/^MINIFLUX_PORT=/{print $2; exit}' "$RSS_DIR/.env")"
+  if [[ -n "${PORT:-}" ]]; then
+    URL_BASE="http://127.0.0.1:${PORT}"
+  fi
+fi
+
+ensure_running() {
+  systemctl --user start rss-proxy.socket >/dev/null 2>&1 || true
+  if ! curl -fsS -m 2 "${URL_BASE}/healthz" >/dev/null 2>&1; then
+    echo "正在启动本地 RSS 服务栈..."
+    (cd "$RSS_DIR" && docker compose up -d --wait)
+  fi
+}
+
+open_url() {
+  local target="$1"
+  echo "RSS 阅读器已就绪: ${target}"
+  if command -v xdg-open >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
+    nohup xdg-open "$target" >/dev/null 2>&1 &
+  fi
+}
+
+cmd="${1:-open}"
+shift || true
+
+case "$cmd" in
+  open|"")
+    ensure_running
+    open_url "${URL_BASE}/unread"
+    ;;
+  history|archive)
+    ensure_running
+    open_url "${URL_BASE}/history"
+    ;;
+  start)
+    ensure_running
+    echo "RSS 服务已运行: ${URL_BASE}/unread"
+    ;;
+  stop)
+    (cd "$RSS_DIR" && docker compose stop)
+    echo "RSS 服务已停止（数据已保留）。"
+    ;;
+  restart)
+    systemctl --user restart rss-proxy.socket >/dev/null 2>&1 || true
+    (cd "$RSS_DIR" && docker compose restart)
+    echo "RSS 服务已重启: ${URL_BASE}/unread"
+    ;;
+  status|ps)
+    echo "=== Docker 服务状态 ==="
+    (cd "$RSS_DIR" && docker compose ps)
+    echo "=== 宿主机代理中继 ==="
+    systemctl --user is-active rss-proxy.socket rss-custom-feeds.timer || true
+    ;;
+  logs)
+    (cd "$RSS_DIR" && docker compose logs -f --tail=50 "$@")
+    ;;
+  refresh)
+    ensure_running
+    systemctl --user start rss-custom-feeds.service >/dev/null 2>&1 || true
+    echo "已触发本地自定义源更新（Rich Sutton / Donald Knuth），Miniflux 将按周期自动拉取。"
+    ;;
+  -h|--help|help)
+    cat <<EOF
+用法: rss-read [子命令]
+
+  rss-read             确保服务运行，并在浏览器打开近 3 个月未读列表 (${URL_BASE}/unread)
+  rss-read history     打开历史记录与时间区域筛选 (${URL_BASE}/history)
+  rss-read start       仅确保服务启动，不打开浏览器
+  rss-read stop        停止所有 RSS 容器（保留数据）
+  rss-read restart     重启代理中继与 RSS 容器
+  rss-read status      查看容器与定时任务状态
+  rss-read logs [服务]  查看实时日志（如: rss-read logs rsshub）
+  rss-read refresh     立即刷新本地静态页源（Rich Sutton / Donald Knuth）
+EOF
+    ;;
+  *)
+    echo "未知子命令: $cmd" >&2
+    echo "运行 'rss-read --help' 查看用法。" >&2
+    exit 1
+    ;;
+esac

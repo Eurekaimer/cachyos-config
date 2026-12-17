@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh custom local RSS feeds (Rich Sutton & Donald Knuth)
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=HTTP_PROXY=http://127.0.0.1:7897
+Environment=HTTPS_PROXY=http://127.0.0.1:7897
+ExecStart=/usr/bin/python3 %h/Services/rss/scripts/generate_sutton_feed.py
+ExecStart=/usr/bin/python3 %h/Services/rss/scripts/generate_knuth_feed.py

@@ -1,0 +1,149 @@
+name: personal-rss
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - rss-net
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - rsshub-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rss-net
+
+  rss-proxy:
+    image: alpine/socat:1.8.1.3
+    restart: unless-stopped
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: ["TCP4-LISTEN:7897,reuseaddr,fork", "UNIX-CONNECT:/relay/relay.sock"]
+    volumes:
+      - "${RSS_PROXY_SOCKET_DIR}:/relay:ro"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "7897"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - rss-net
+
+  rsshub:
+    image: ghcr.io/diygod/rsshub:chromium-bundled-2026-12-17
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      NODE_ENV: production
+      PORT: "1200"
+      CACHE_TYPE: redis
+      REDIS_URL: redis://redis:6379/
+      PROXY_URI: http://rss-proxy:7897
+      PROXY_STRATEGY: all
+      REQUEST_TIMEOUT: "20000"
+      # Optional credentials for authenticated routes (uncomment after filling .env):
+      # TWITTER_AUTH_TOKEN: ${TWITTER_AUTH_TOKEN:-}
+      # BILIBILI_COOKIE_123456: ${BILIBILI_COOKIE_123456:-}
+      # ZHIHU_COOKIES: ${ZHIHU_COOKIES:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+      rss-proxy:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:1200/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - rss-net
+
+  miniflux:
+    image: ghcr.io/miniflux/miniflux:2.3.6
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db/${POSTGRES_DB}?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      CREATE_ADMIN: "1"
+      ADMIN_USERNAME: ${MINIFLUX_ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${MINIFLUX_ADMIN_PASSWORD}
+      BASE_URL: http://127.0.0.1:${MINIFLUX_PORT:-8081}
+      AUTH_PROXY_HEADER: X-WebAuth-User
+      TRUSTED_REVERSE_PROXY_NETWORKS: 172.16.0.0/12,192.168.0.0/16,10.0.0.0/8
+      FETCHER_ALLOW_PRIVATE_NETWORKS: "1"
+      FETCHER_ALLOW_PRIVATE_FEED_PROXY: "1"
+      HTTP_CLIENT_PROXY: http://rss-proxy:7897
+      NO_PROXY: rsshub,web,db,redis,localhost,127.0.0.1
+      POLLING_FREQUENCY: "60"
+      POLLING_SCHEDULER: entry_frequency
+      BATCH_SIZE: "20"
+      CLEANUP_FREQUENCY_HOURS: "24"
+      CLEANUP_ARCHIVE_UNREAD_DAYS: "90"
+      CLEANUP_ARCHIVE_READ_DAYS: "-1"
+      LOG_DATE_TIME: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+      rss-proxy:
+        condition: service_healthy
+      rsshub:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    networks:
+      - rss-net
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MINIFLUX_PORT:-8081}:8080"
+    environment:
+      MINIFLUX_ADMIN_USERNAME: ${MINIFLUX_ADMIN_USERNAME}
+      MINIFLUX_ARCHIVE_API_TOKEN: ${MINIFLUX_ARCHIVE_API_TOKEN}
+      NGINX_ENVSUBST_FILTER: MINIFLUX_
+    volumes:
+      - ./nginx-autologin.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./custom-feeds:/srv/feeds:ro
+    depends_on:
+      miniflux:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rss-net
+
+volumes:
+  miniflux-db:
+  rsshub-redis:
+
+networks:
+  rss-net:
+    driver: bridge
