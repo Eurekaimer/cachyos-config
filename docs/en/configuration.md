@@ -18,7 +18,8 @@ install tree in between.
 | Application | Directory | Owns, relative to `$HOME` |
 | --- | --- | --- |
 | AniRSS | `configs/apps/ani-rss/` | `Projects/ASS/config/{ani,config}.v2.json` |
-| Clash Verge | `configs/apps/clash-verge/` | `.config/autostart/Clash Verge.desktop`, `.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
+| dae | [Manual setup](../zh-CN/dae/README.md) | Transparent routing and refresh examples only; supply subscriptions locally. |
+| Clash Verge (optional fallback) | `configs/apps/clash-verge/` | Only `profiles/Script.js`; no autostart. |
 | Fastfetch | `configs/apps/fastfetch/` | `.config/fastfetch/` |
 | Fcitx5 | `configs/apps/fcitx5/` | `.config/environment.d/10-fcitx.conf`, `.config/fcitx5/`, `.local/bin/fcitx5-toggle-japanese` |
 | Fontconfig | `configs/apps/fontconfig/` | `.config/fontconfig/` |
@@ -39,7 +40,7 @@ install tree in between.
 | Pi | `configs/apps/pi/` | `.pi/agent/settings.json`, `.pi/agent/models-store.json`, `.pi/agent/npm/package.json` |
 | Shell | `configs/apps/shell/` | `.zshrc`, `.zshenv`, `.bashrc`, `.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
-| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — desktop launches use the local Clash proxy for Steam Community. Fully exit Steam before relaunching. |
+| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — uses the local Glider listener on 7897. Fully exit Steam before relaunching. |
 | Wallpapers | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
 | XDG user dirs | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`, `.config/user-dirs.locale` |

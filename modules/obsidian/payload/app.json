@@ -1,0 +1,23 @@
+{
+  "alwaysUpdateLinks": true,
+  "spellcheck": true,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "1",
+    "downscalePercent": 100
+  },
+  "strictLineBreaks": false,
+  "autoConvertHtml": true,
+  "promptDelete": false,
+  "showLineNumber": false,
+  "readableLineLength": true,
+  "attachmentFolderPath": "./",
+  "smartIndentList": true,
+  "foldIndent": true,
+  "foldHeading": false,
+  "newLinkFormat": "shortest",
+  "vimMode": true,
+  "propertiesInDocument": "source"
+}

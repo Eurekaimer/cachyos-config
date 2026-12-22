@@ -15,7 +15,8 @@
 | 应用 | 目录 | 拥有的路径（相对 `$HOME`） |
 | --- | --- | --- |
 | AniRSS（追番 RSS） | `configs/apps/ani-rss/` | `Projects/ASS/config/{ani,config}.v2.json` |
-| Clash Verge | `configs/apps/clash-verge/` | `.config/autostart/Clash Verge.desktop`、`.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
+| dae | [手动配置](dae/README.md) | 透明代理、分流、刷新与本地兼容入口，不含私人订阅 |
+| Clash Verge（备用） | `configs/apps/clash-verge/` | 仅 `profiles/Script.js`，不恢复自启动 |
 | Fastfetch | `configs/apps/fastfetch/` | `.config/fastfetch/` |
 | Fcitx5 | `configs/apps/fcitx5/` | `.config/environment.d/10-fcitx.conf`、`.config/fcitx5/`、`.local/bin/fcitx5-toggle-japanese` |
 | Fontconfig | `configs/apps/fontconfig/` | `.config/fontconfig/` |
@@ -36,7 +37,7 @@
 | Pi（pi coding agent） | `configs/apps/pi/` | `.pi/agent/settings.json`、`.pi/agent/models-store.json`、`.pi/agent/npm/package.json` |
 | Shell | `configs/apps/shell/` | `.zshrc`、`.zshenv`、`.bashrc`、`.bash_profile` |
 | Starship | `configs/apps/starship/` | `.config/starship.toml` |
-| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — 从桌面启动时使用本机 Clash 代理访问 Steam 社区。需完全退出 Steam 后重新启动。 |
+| Steam | `configs/apps/steam/` | `.local/share/applications/steam.desktop` — 使用本机 Glider 兼容入口 7897，需完全退出后重启。 |
 | Wallpapers（壁纸） | `configs/apps/wallpapers/` | `Pictures/Wallpapers/` |
 | WeChat | `configs/apps/wechat/` | `.local/share/applications/wechat.desktop` |
 | XDG 用户目录 | `configs/apps/xdg-user-dirs/` | `.config/user-dirs.dirs`、`.config/user-dirs.locale` |

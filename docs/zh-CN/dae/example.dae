@@ -1,0 +1,51 @@
+global {
+    log_level: info
+    wan_interface: auto
+    auto_config_kernel_parameter: true
+    dial_mode: domain
+}
+subscription {
+    main: 'https-file://example.invalid/subscription'
+    # backup: 'file://backup.sub'
+}
+dns {
+    upstream {
+        alidns: 'udp://dns.alidns.com:53'
+        googledns: 'tcp://dns.google:53'
+    }
+    routing {
+        request {
+            qname(geosite:cn) -> alidns
+            fallback: googledns
+        }
+    }
+}
+group {
+    ai {
+        filter: subtag(main) && name(regex: '(日本|新加坡|美国|JP|SG|US)')
+        policy: min_moving_avg
+    }
+    hk {
+        filter: subtag(main) && name(regex: '(香港|HK)')
+        policy: min_moving_avg
+    }
+    proxy {
+        filter: subtag(main) && name(regex: '(香港|HK)')
+        filter: subtag(main) && name(regex: '(日本|新加坡|JP|SG)') [add_latency: 200ms]
+        policy: min_moving_avg
+    }
+}
+routing {
+    pname(NetworkManager) -> direct
+    dip(224.0.0.0/3, 'ff00::/8') -> direct
+    dip(geoip:private) -> direct
+    domain(geosite:openai, geosite:google-gemini, geosite:google-deepmind, geosite:category-ai-!cn) -> ai
+    domain(suffix: 'chatgpt.com', suffix: 'oaistatic.com', suffix: 'oaiusercontent.com', suffix: 'aistudio.google.com', suffix: 'generativelanguage.googleapis.com', suffix: 'gemini.google.com') -> ai
+    dip(geoip:cn) -> direct
+    domain(geosite:cn) -> direct
+    pname(glider) -> proxy
+    pname(omp, codex, claude, gemini, opencode, aider, goose, curl, wget, http, xh, node, bun, deno, python, python3, python3.14, uv, git, git-remote-http, gh, zsh, bash, fish, kitty) -> ai
+    pname(qbittorrent, qbittorrent-nox) -> hk
+    domain(suffix: 'qbittorrent.org') -> hk
+    fallback: proxy
+}

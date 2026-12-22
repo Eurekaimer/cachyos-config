@@ -1,0 +1,11 @@
+/* Prose and code keep the Working fonts; headings get a handwriting face. */
+body {
+  --note-heading-font: "Kalam", "Vault Kalam", "LXGW WenKai", "Vault LXGW WenKai", "LXGWWenKaiMono Nerd Font", var(--font-text);
+  --inline-title-font: var(--note-heading-font);
+  --h1-font: var(--note-heading-font);
+  --h2-font: var(--note-heading-font);
+  --h3-font: var(--note-heading-font);
+  --h4-font: var(--note-heading-font);
+  --h5-font: var(--note-heading-font);
+  --h6-font: var(--note-heading-font);
+}

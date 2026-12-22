@@ -1,0 +1,5 @@
+[global]
+disable = ["MD004"]
+
+[MD007]
+indent = 4

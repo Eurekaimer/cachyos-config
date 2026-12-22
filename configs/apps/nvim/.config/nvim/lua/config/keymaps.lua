@@ -30,6 +30,50 @@ local function snippet_backward()
   end
 end
 
+local function markdown_node(row, col)
+  local parser = vim.treesitter.get_parser(0, "markdown")
+  if parser then
+    -- Insert-mode edits may precede the highlighter's next parse.
+    parser:parse({ row, row + 1 })
+    return vim.treesitter.get_node({ lang = "markdown", pos = { row, col } })
+  end
+end
+
+local function markdown_item()
+  if vim.bo.filetype ~= "markdown" or vim.fn.mode() ~= "i" then
+    return
+  end
+  local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+  local line = vim.api.nvim_get_current_line()
+  if col ~= #line then
+    return
+  end
+  local indent, bullet, body = line:match("^([ \t]*)([-+*])[ \t]+(.*)$")
+  if not indent then
+    return
+  end
+  local ok, node = pcall(markdown_node, row - 1, #indent)
+  if not ok or not node then
+    return
+  end
+  while node do
+    if node:type() == "fenced_code_block" then
+      return
+    end
+    node = node:parent()
+  end
+  local task = body:match("^%[[ xX]%]%f[ \t%z]")
+  if task then
+    body = body:sub(4)
+  end
+  return {
+    row = row,
+    indent = indent,
+    marker = bullet .. (task and " [ ] " or " "),
+    empty = body:match("^[ \t]*$") ~= nil,
+  }
+end
+
 map({ "i", "s" }, "<Tab>", function()
   if vim.fn.pumvisible() == 1 then
     return "<C-n>"
@@ -37,6 +81,10 @@ map({ "i", "s" }, "<Tab>", function()
   local snippet = snippet_forward()
   if snippet then
     return snippet
+  end
+  local item = markdown_item()
+  if item and item.empty then
+    return "<C-t>"
   end
   -- CTRL-X CTRL-N searches only this buffer, without needing an LSP server.
   -- Preserve literal Tab for indentation and after non-keyword characters.
@@ -50,7 +98,17 @@ map({ "i", "s" }, "<S-Tab>", function()
   if vim.fn.pumvisible() == 1 then
     return "<C-p>"
   end
-  return snippet_backward() or "<S-Tab>"
+  local snippet = snippet_backward()
+  if snippet then
+    return snippet
+  end
+  if vim.bo.filetype == "markdown" and vim.fn.mode() == "i" then
+    local item = markdown_item()
+    if (item and item.empty) or vim.api.nvim_get_current_line():sub(1, vim.fn.col(".") - 1):match("^[ \t]+$") then
+      return "<C-d>"
+    end
+  end
+  return "<S-Tab>"
 end, { expr = true, silent = true, desc = "补全上一项或返回片段" })
 
 local bracket_pairs = { { "(", ")" }, { "\\[", "\\]" }, { "{", "}" } }
@@ -140,14 +198,34 @@ local function collapse_quote_run()
   vim.cmd("startinsert")
 end
 
+local function list_enter()
+  local item = markdown_item()
+  if not item then
+    return
+  end
+  local row = item.row
+  local line
+  if item.empty then
+    local width = math.max(0, vim.fn.indent(".") - vim.fn.shiftwidth())
+    line = item.indent == "" and "" or string.rep(" ", width) .. item.marker
+    vim.api.nvim_buf_set_lines(0, row - 1, row, false, { line })
+  else
+    line = item.indent .. item.marker
+    vim.api.nvim_buf_set_lines(0, row, row, false, { line })
+    row = row + 1
+  end
+  vim.api.nvim_win_set_cursor(0, { row, #line })
+end
+
 map("i", "<CR>", function()
   if vim.fn.pumvisible() == 1 then
     return "<C-y>"
   end
-  -- Only Markdown counts as callout territory; other filetypes and any line
-  -- holding real text keep the plain newline.
   if vim.bo.filetype == "markdown" and blank_quote_line(vim.api.nvim_win_get_cursor(0)[1]) then
     return "<Cmd>lua require('config.keymaps').collapse_quote_run()<CR>"
+  end
+  if markdown_item() then
+    return "<Cmd>lua require('config.keymaps').list_enter()<CR>"
   end
   -- Inside a pair registered by mini.pairs this opens an indented block;
   -- otherwise MiniPairs.cr() returns a plain <CR>.
@@ -175,4 +253,8 @@ map("v", "K", ":move '<-2<CR>gv=gv", { desc = "选区上移" })
 map("v", "<", "<gv", { desc = "减少缩进" })
 map("v", ">", ">gv", { desc = "增加缩进" })
 
-return { collapse_quote_run = collapse_quote_run, jump_out_of_bracket = jump_out_of_bracket }
+return {
+  collapse_quote_run = collapse_quote_run,
+  jump_out_of_bracket = jump_out_of_bracket,
+  list_enter = list_enter,
+}

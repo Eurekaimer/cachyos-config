@@ -2,7 +2,6 @@
 # GENERATED from configs/apps/*/paths by scripts/sync-configs.sh; do not edit by hand.
 .bash_profile
 .bashrc
-.config/autostart/Clash Verge.desktop
 .config/environment.d/10-fcitx.conf
 .config/fastfetch
 .config/fcitx5
@@ -24,6 +23,7 @@
 .config/obs-studio/global.ini
 .config/obs-studio/plugin_manager/modules.json
 .config/obs-studio/user.ini
+.config/rumdl/rumdl.toml
 .config/starship.toml
 .config/user-dirs.dirs
 .config/user-dirs.locale

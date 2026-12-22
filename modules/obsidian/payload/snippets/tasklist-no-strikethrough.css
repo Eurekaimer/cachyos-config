@@ -1,0 +1,15 @@
+/* Keep completed tasks readable by removing the default strikethrough. */
+:root {
+    --checklist-done-decoration: none;
+    --cancelled-chbx-text-decoration: none;
+}
+
+.markdown-preview-view li.task-list-item[data-task="x"],
+.markdown-preview-view li.task-list-item[data-task="X"],
+.markdown-preview-view li.task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line.cm-line:has(input[type="checkbox"]:checked) {
+    text-decoration: none !important;
+}
+

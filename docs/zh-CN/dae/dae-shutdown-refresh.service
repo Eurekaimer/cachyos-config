@@ -1,0 +1,13 @@
+[Unit]
+Description=Refresh dae subscriptions before shutdown
+After=dae.service network-online.target NetworkManager.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStop=/usr/bin/dae reload
+TimeoutStopSec=45s
+
+[Install]
+WantedBy=multi-user.target

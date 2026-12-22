@@ -4,6 +4,12 @@
 
 配置入口：`lua/plugins/markdown.lua`（render-markdown、image.nvim）与 `lua/plugins/ui.lua`（Snacks 的 image 模块）。`<leader>mr` 切换文本渲染，`<leader>mi` 切换 Markdown 普通图片。图片功能需要 Kitty 与 ImageMagick，远程图片还需要 curl；数学公式图片还需要 `pdflatex` 与 TeX Live 的 `standalone`、`preview`、`varwidth` 宏包。
 
+### 列表与格式检查
+
+在 `-`、`+`、`*` 列表项末尾按 `Enter` 续写同类项目，任务框重置为 `[ ]`。空项用 `Tab` / `Shift-Tab` 整行缩进或退回四个空格；按 `Enter` 逐级退回，最外层再按一次退出列表。
+
+Mason 安装 `rumdl` 后提供诊断，按 `<leader>cF` 手动格式化，保存不触发格式化。`~/.config/rumdl/rumdl.toml` 默认允许混用列表符号，子项缩进四个空格；项目配置优先。
+
 ### 文本渲染
 
 打开 `.md` 文件时 `render-markdown.nvim` 自动启用。它使用 Treesitter 与 extmarks 美化标题、列表、任务框、引用、代码块和表格；源码没有被修改。
@@ -20,7 +26,7 @@
 
 - 依赖：`pdflatex`、`magick`、`gs`；模板使用 `standalone`（`preview` + `varwidth` 选项）与 `amsmath` 系列宏包，缺任何一项时公式退回源码显示。Arch 上这三个宏包由 `texlive-latexextra` 提供。
 - 缓存：`stdpath("cache")/snacks/image-288dpi`，独立于旧的 192 DPI 缓存，避免读到旧的模糊图片；删除该目录即可强制重编。
-- 渲染参数：`magick` 以 `-density 288` 出图并 `-trim`，`convert.notify = true` 让编译失败有提示。
+- 渲染参数：`magick` 以 `-density 288` 出图并 `-trim`，`convert.notify = false` 关闭转换通知。
 - Neovide 不实现该协议，`image.enabled` 已按 `not vim.g.neovide` 关闭。
 
 ```vim

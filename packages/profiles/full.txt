@@ -261,7 +261,9 @@ cachyos-kernel-manager
 cachyos-packageinstaller
 cachyos-wallpapers
 clash-verge-rev-bin
+dae
 ddcutil
+glider
 usbutils
 yt-dlp
 

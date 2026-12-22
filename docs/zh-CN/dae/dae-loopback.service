@@ -1,0 +1,11 @@
+[Unit]
+Description=Local HTTP and SOCKS compatibility for RSS and existing sessions
+
+[Service]
+ExecStart=/usr/bin/glider -listen mixed://127.0.0.1:7897
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

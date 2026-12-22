@@ -1,0 +1,30 @@
+" 与 ~/.config/nvim/lua/config/keymaps.lua 对齐的 Obsidian 端 Vim 配置。
+"
+" 注意：Obsidian 的 CodeMirror vim 只实现了一个子集。
+"   - 单键映射、inoremap、Ctrl 组合可用；
+"   - <Space> 前缀的多键映射不会触发（实测 Space 不进 chord），
+"     所以保存请用 Ctrl+S（或 :w），清搜索高亮用 Esc；
+"   - :q / :QuickSwitcherOpen / let mapleader / set number 会报错，均不使用。
+" 行号：Obsidian 设置 → 编辑器 → 显示行号。切换标签页用 Ctrl+W / Ctrl+O。
+
+" =========================
+" 插入模式 → 正常模式（与 nvim 一致）
+" =========================
+
+inoremap jk <Esc>          " jk → Esc
+
+" =========================
+" 基本移动增强（与 nvim 的 J/K/H/L 一致）
+" =========================
+
+nnoremap J 5j              " J = 向下 5 行
+nnoremap K 5k              " K = 向上 5 行
+nnoremap H ^               " H = 行首
+nnoremap L $               " L = 行尾
+
+" =========================
+" 保存与搜索
+" =========================
+
+" 保存：Ctrl+S 由 Obsidian 全局处理（同时触发 Linter）；命令行 :w 亦可。
+nnoremap <Esc> :nohlsearch<CR>          " Esc → 清除搜索高亮（同 nvim）

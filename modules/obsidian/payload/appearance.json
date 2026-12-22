@@ -1,0 +1,17 @@
+{
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "bundled-fonts",
+    "note-headings",
+    "codeblock-minimal",
+    "tasklist-no-strikethrough",
+    "key"
+  ],
+  "baseFontSize": 18,
+  "interfaceFontFamily": "Monaspace Xenon,Vault Monaspace Xenon,LXGWWenKaiMono Nerd Font,LXGW WenKai,Vault LXGW WenKai",
+  "textFontFamily": "Monaspace Xenon,Vault Monaspace Xenon,LXGWWenKaiMono Nerd Font,LXGW WenKai,Vault LXGW WenKai",
+  "monospaceFontFamily": "Monaspace Xenon,Vault Monaspace Xenon,LXGWWenKaiMono Nerd Font,LXGW WenKai Mono,Vault LXGW WenKai",
+  "baseFontSizeAction": true,
+  "cssTheme": "",
+  "showRibbon": true
+}

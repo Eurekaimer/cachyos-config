@@ -1,0 +1,54 @@
+/* ============================================================ */
+/* 极简代码块:跟随主题强调色,无窗口装饰,不依赖固定颜色           */
+/* 背景 = 强调色低透明度,亮/暗主题自动适配;左侧强调色竖线        */
+/* ============================================================ */
+
+/* ===== 阅读模式 ===== */
+.markdown-preview-view pre {
+    background: color-mix(in srgb, var(--interactive-accent) 8%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+    border-left: 3px solid var(--interactive-accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.markdown-preview-view pre code {
+    background: transparent !important;
+    border: none !important;
+    display: block;
+}
+
+/* ===== 编辑模式 (Live Preview) ===== */
+/* 首行 (```lang) */
+.markdown-source-view .cm-line.HyperMD-codeblock-begin {
+    background: color-mix(in srgb, var(--interactive-accent) 8%, transparent) !important;
+    border-top: 1px solid color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+    border-left: 3px solid var(--interactive-accent);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    color: var(--text-faint) !important;
+    font-size: 0.85em;
+    font-family: var(--font-monospace);
+}
+
+/* 中间行 */
+.markdown-source-view .cm-line.HyperMD-codeblock:not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end) {
+    background: color-mix(in srgb, var(--interactive-accent) 8%, transparent) !important;
+    border-left: 3px solid var(--interactive-accent);
+}
+
+/* 末行 (```) */
+.markdown-source-view .cm-line.HyperMD-codeblock-end {
+    background: color-mix(in srgb, var(--interactive-accent) 8%, transparent) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+    border-left: 3px solid var(--interactive-accent);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    color: var(--text-faint) !important;
+    font-size: 0.8em;
+}
+
+/* 光标所在行:稍微加深,保持块体连续 */
+.markdown-source-view .cm-active.HyperMD-codeblock {
+    background: color-mix(in srgb, var(--interactive-accent) 12%, transparent) !important;
+}

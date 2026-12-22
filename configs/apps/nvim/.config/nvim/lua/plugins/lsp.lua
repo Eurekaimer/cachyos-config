@@ -4,6 +4,7 @@ local servers = {
   "gopls",
   "lua_ls",
   "pyright",
+  "rumdl",
   "rust_analyzer",
   "ts_ls",
 }

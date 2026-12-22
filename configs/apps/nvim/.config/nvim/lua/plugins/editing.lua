@@ -44,6 +44,7 @@ return {
         go = { "gofmt" },
         rust = { "rustfmt" },
         lua = { "stylua" },
+        markdown = { "rumdl" },
       }
       for _, ft in ipairs(clang_format_filetypes) do
         formatters_by_ft[ft] = { "clang-format" }

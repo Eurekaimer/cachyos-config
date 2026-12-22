@@ -11,6 +11,8 @@ Personal CachyOS workstation configuration, kept as a versioned snapshot with
 scripts to capture and restore it. Managed files, package and service manifests
 are stored separately, so each layer can be inspected or restored on its own.
 
+Application guides (Chinese): [dae](docs/zh-CN/dae/README.md) · [Neovim](docs/zh-CN/neovim.md) · [Obsidian](modules/obsidian/README.md) · [VeneraPlus and sources](modules/veneraplus/README.md). Agents: start with [AGENT.md](AGENT.md).
+
 For a fresh system, install the base from the
 [CachyOS download page](https://cachyos.org/download/) (torrent recommended),
 then use this repository to restore the workstation configuration.

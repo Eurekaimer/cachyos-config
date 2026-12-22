@@ -10,6 +10,8 @@
 个人 CachyOS 工作站的配置快照与恢复脚本。托管文件、软件与服务清单彼此分离，
 每一层都可以独立检查或单独恢复。
 
+按应用恢复：[dae 分流](docs/zh-CN/dae/README.md) · [Neovim](docs/zh-CN/neovim.md) · [Obsidian](modules/obsidian/README.md) · [VeneraPlus 与书源](modules/veneraplus/README.md)。自动化助手先读 [AGENT.md](AGENT.md)。
+
 全新系统请先按 [CachyOS 官方下载页](https://cachyos.org/download/) 安装基础
 系统（建议使用种子下载），再用本仓库恢复工作站配置。
 

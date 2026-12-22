@@ -1,0 +1,9 @@
+{
+  "primary-theme@@interface_editor-bg": "editor-bgpattern-linegrid",
+  "primary-theme@@alt-folder-icons": true,
+  "primary-theme@@colorful-folders_text": true,
+  "primary-theme@@colorful-folders_collapse-indicator": true,
+  "primary-theme@@colorful-folders_background": true,
+  "primary-theme@@colorful-folders_indentation-guide": true,
+  "primary-theme@@colorful-folders_inherit-color": true
+}

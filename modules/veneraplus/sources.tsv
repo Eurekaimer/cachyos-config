@@ -1,0 +1,17 @@
+# Pinned VeneraPlus book sources restored by modules/veneraplus/install.sh.
+# Fields are tab-separated:
+#   key  name  version  destination_filename  github_repo  commit  upstream_path  sha256
+# Scripts are fetched from the immutable upstream commit instead of being
+# vendored here: venera-configs and venera_comic_source declare no license, and
+# even the MIT-licensed venera-sources is safer to pin and verify by hash.
+# Every active script observed in the workstation's comic_source/ is listed.
+Komiic	Komiic	1.0.8	handahao666-boop_venera_comic_source__komiic_dual.js	handahao666-boop/venera_comic_source	51678d65cc0a5682ff3b8f2f31383a13972e2048	komiic_dual.js	ad74a243c07ebc549254e75162fceb81097e6755054e1902ca81e0327370bd68
+ManHuaGui	漫画柜	1.2.1	manhuagui.js	venera-app/venera-configs	a04e05591f7832f7166d6660546613c114d6738a	manhuagui.js	a5bf6c633e0ce728361dded097424b829134d618128f72b571e42525e8950128
+goda	GoDa漫画	1.2.1	goda.js	venera-app/venera-configs	a04e05591f7832f7166d6660546613c114d6738a	goda.js	dc94b8d5074e342633b2f1c4ca74e9d7cfa3a6952890ab9a56f5c675a1a16fc5
+guazimanhua	瓜子漫画	1.0.0	NONO-ChisaKotegawa_venera-sources__guazimanhua.js	NONO-ChisaKotegawa/venera-sources	0641a2795720cbac8c327690bc707914264f22ad	guazimanhua.js	613c5542f1a11fd09e59ca95f9a8d111c1ba26fc8b3e738ad902bb0f1e432f03
+hipmh	嗨皮漫画	1.1.0	NONO-ChisaKotegawa_venera-sources__hipmh.js	NONO-ChisaKotegawa/venera-sources	0641a2795720cbac8c327690bc707914264f22ad	hipmh.js	2d15803739183f5b3b6fae45a6550ce74b673e149724cb0e052e296315a89f5b
+manwame	漫蛙漫画	2.0.0	NONO-ChisaKotegawa_venera-sources__manwame.js	NONO-ChisaKotegawa/venera-sources	0641a2795720cbac8c327690bc707914264f22ad	manwame.js	6b5f355890c1fdac4a52fe79c4dd0bc020fc877fff75d2f10802f3f82e486e61
+mxs	漫小肆	1.0.0	mxs.js	venera-app/venera-configs	a04e05591f7832f7166d6660546613c114d6738a	mxs.js	da2c222eda825b77eb3b67ac09ec33b70bc2512cd5fc867fbe9b958df55037f8
+mycomic	MYCOMIC	1.1.0	mycomic.js	venera-app/venera-configs	a04e05591f7832f7166d6660546613c114d6738a	mycomic.js	85432d15a15e71a03192a27e73ee61b09cd68878561c9f5543ecb5dcb2933c67
+wmanhua	W漫画	1.1.0	NONO-ChisaKotegawa_venera-sources__wmanhua.js	NONO-ChisaKotegawa/venera-sources	0641a2795720cbac8c327690bc707914264f22ad	wmanhua.js	cc40cb899daedb9d0fbe27a5eec5c9af697abd45ddf60d9845c2db109432bdda
+yymanhua	YY漫画	1.0.1	NONO-ChisaKotegawa_venera-sources__yymanhua.js	NONO-ChisaKotegawa/venera-sources	0641a2795720cbac8c327690bc707914264f22ad	yymanhua.js	ec31b51549dd823a0ff0b8f9b054a2a423738afbcfa8a996d51f51df10d2642e

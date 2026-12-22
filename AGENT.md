@@ -10,18 +10,23 @@
 
 ## 1. 前置：代理、基础工具链、子模块
 
-代理只有一个实现：`scripts/lib/proxy.sh`（`install-packages.sh` 顶部会自动调用）。
+先检查 `systemctl is-active dae` 和 `curl --noproxy '*' -I --max-time 15 https://github.com`。
+透明代理可用时不要设置 Git 全局代理、Niri 代理变量或启动 Clash。没有 dae 时，
+安装脚本可临时借用已有的 HTTP/SOCKS 入口（`scripts/lib/proxy.sh`）。不要因为装了
+受保护的 Clash 软件包就启动它。配置顺序见 [dae 手册](docs/zh-CN/dae/README.md)。
 
-```bash
-source scripts/lib/proxy.sh && setup_proxy
-git config --global http.proxy http://127.0.0.1:7897
-git config --global https.proxy http://127.0.0.1:7897
-```
+### 个性化配置交接清单
 
-> 校验：`curl -x http://127.0.0.1:7897 -s -o /dev/null -w '%{speed_download}\n' --max-time 15 https://github.com/` 应 >100000（B/s）。
-
-家目录 shell 不再内联代理检测块：代理由 Clash Verge 与应用自身/`git config` 承担，
-改端口只动 `PROXY_HOST` / `PROXY_PORT` 环境变量。
+1. 先问清恢复目标及备份位置；不要将本仓库当作私人数据备份。确认当前用户名、HOME、
+   网卡、显示器和 UID，按 §2 恢复基础环境。不要用源机器的用户名拼接路径。
+2. [Neovim](docs/zh-CN/neovim.md) 随 `restore-user.sh` 恢复。首次加载需要网络，
+   先完成网络检查，再按手册验证插件、语言服务和快捷键。
+3. [Obsidian](modules/obsidian/README.md) 和 [VeneraPlus](modules/veneraplus/README.md)
+   单独恢复。先关闭应用，确认目标库或数据目录，逐个读模块说明，再安装、验证；
+   不把仓库配置覆盖到笔记正文、登录数据库或阅读历史。第三方插件和书源是可执行代码。
+4. [dae](docs/zh-CN/dae/README.md) 只有示例，需用户在目标机本地提供订阅。
+   不要输出 URL、上传缓存或将 `/etc/dae` 加进 capture。RSS 容器需要本机兼容入口。
+5. 每步记录实际验证结果。没有订阅、网络或目标库时说明缺项，不声称恢复成功。
 
 ```bash
 # 基础工具链（LiveCD/新系统可能缺）
@@ -126,7 +131,7 @@ grep -c lxgw <(fc-list :family)   # >0 = LXGW 字体就位（候选框样式依�
 | `sudo: 非交互管道下秒败 "需要密码"` | stdin 未送达（非密码错误） | 用 `SUDO_ASKPASS` 脚本 + `sudo -A <cmd>`；或临时 NOPASSWD sudoers.d 文件（结束必删） |
 | Stage 0 前置失败（error: Preflight failed） | 非交互会话无免密 sudo | 配临时 NOPASSWD 后重跑 restore-all |
 | Stage 4 die: Sugar Candy missing | 子模块未初始化 | 见 §1（Stage 0 已自动处理） |
-| GitHub 连接超时/SSL EOF | 直连被墙/抖动 | proxy 已有(clash verge)则查规则；否则用旧克隆离线救 |
+| GitHub 连接超时/SSL EOF | 出口或 DNS 异常 | 查 dae 节点、DNS 和遗留代理变量；必要时用旧克隆离线救 |
 | paru 卡死/锁冲突 | 上一个 paru/pacman 未退出 | `pgrep -af 'paru\|pacman'` 确认后等待或清 `/var/lib/pacman/db.lck` |
 | Caps/Super+Space 无反应 | 原生 Noctalia 没起或键位仍指向旧 qs | 检查 niri 的 `noctalia msg panel-toggle launcher`；用 `noctalia --daemon` 启动 |
 | 候选框字体不对 | LXGW 未装/未刷新缓存 | `pacman -Q ttf-lxgw-wenkai ttf-lxgw-wenkai-mono-nerd`; `fc-cache -f` |

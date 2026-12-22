@@ -15,7 +15,7 @@ return {
         -- Math at 288 DPI in its own cache, so older 192 DPI PNGs are never reused.
         cache = vim.fn.stdpath("cache") .. "/snacks/image-288dpi",
         convert = {
-          notify = true,
+          notify = false,
           magick = { math = { "-density", 288, "{src}[{page}]", "-trim" } },
         },
       },

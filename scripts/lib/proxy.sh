@@ -25,6 +25,10 @@ proxy_available() {
 }
 
 setup_proxy() {
+    if systemctl is-active --quiet dae.service 2>/dev/null; then
+        log "dae active; keeping transparent routing"
+        return 0
+    fi
     if ! proxy_available; then
         warn "Proxy ${PROXY_HTTP} is not listening; continuing without proxy"
         return 1

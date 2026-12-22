@@ -1,0 +1,29 @@
+{
+  "snippets_file": "snippets : It is an obsidian plugin, that replaces your selected text.\nkk : <kbd>$end$</kbd>\nctrl : <kbd>ctrl</kbd>\nshift : <kbd>shift</kbd>\nprospace : $(\\Omega, \\mathcal{F}, P)$\npconverge : \\overset{p}{\\to}\ndconverge : \\overset{d}{\\to}\nasconverge : \\overset{a.s}{\\to}\npycode : ```Python $nl$ $end$ $nl$```\nmermaid : ```mermaid $nl$ $end$ $nl$```\ncode : ``` $nl$ $end$ $nl$```\nsup : \\sup\\limits\ninf : \\inf\\limits\nFrechet : $\\text{Fr\\'echet}$\nHausdorff : $Hausdorff$\ncrequation :  $$\\frac{\\partial u}{\\partial x}= \\frac{\\partial v}{\\partial y}, \\frac{\\partial u}{\\partial y}=- \\frac{\\partial v}{\\partial x}$$",
+  "snippets": [
+    "snippets : It is an obsidian plugin, that replaces your selected text.",
+    "kk : <kbd>$end$</kbd>",
+    "ctrl : <kbd>ctrl</kbd>",
+    "shift : <kbd>shift</kbd>",
+    "prospace : $(\\Omega, \\mathcal{F}, P)$",
+    "pconverge : \\overset{p}{\\to}",
+    "dconverge : \\overset{d}{\\to}",
+    "asconverge : \\overset{a.s}{\\to}",
+    "pycode : ```Python $nl$ $end$ $nl$```",
+    "mermaid : ```mermaid $nl$ $end$ $nl$```",
+    "code : ``` $nl$ $end$ $nl$```",
+    "sup : \\sup\\limits",
+    "inf : \\inf\\limits",
+    "Frechet : $\\text{Fr\\'echet}$",
+    "Hausdorff : $Hausdorff$",
+    "crequation :  $$\\frac{\\partial u}{\\partial x}= \\frac{\\partial v}{\\partial y}, \\frac{\\partial u}{\\partial y}=- \\frac{\\partial v}{\\partial x}$$"
+  ],
+  "endSymbol": "$end$",
+  "newlineSymbol": "$nl$",
+  "stopSymbol": "$tb$",
+  "pasteSymbol": "$pst$",
+  "useTab": true,
+  "useSpace": true,
+  "wordDelimiters": "$()[]{}<>,.!?;:'\"\\/",
+  "isWYSIWYG": true
+}

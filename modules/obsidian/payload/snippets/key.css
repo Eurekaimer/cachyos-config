@@ -1,0 +1,19 @@
+/* Keycap 样式：美化 <kbd> 快捷键键帽（类似 sioyek 文档风格） */
+
+kbd {
+	display: inline-block;
+	padding: 1px 6px;
+	margin: 0 1px;
+	font-family: var(--font-monospace);
+	font-size: 0.85em;
+	font-weight: 500;
+	line-height: 1.6;
+	vertical-align: baseline;
+	color: var(--text-normal);
+	background-color: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+	white-space: nowrap;
+}

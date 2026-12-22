@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh dae subscriptions without dropping active connections
+After=network-online.target dae.service
+Requisite=dae.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl reload dae.service

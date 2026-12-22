@@ -20,7 +20,17 @@ compose() {
   fi
 }
 
+# Older and custom Compose stacks may not have the private relay.
+relay() {
+  local services
+  services=$(compose config --services)
+  if grep -Fxq anirss-proxy <<<"$services"; then
+    systemctl --user "$1" anirss-proxy.socket
+  fi
+}
+
 start_stack() {
+  relay start
   compose up -d
   printf 'ANI-RSS:     %s\n' "$ass_url"
   printf 'qBittorrent: %s\n' "$qbit_url"
@@ -40,8 +50,10 @@ case "${1:-start}" in
     ;;
   stop)
     compose stop
+    relay stop
     ;;
   restart)
+    relay start
     compose restart
     ;;
   logs)
@@ -49,6 +61,7 @@ case "${1:-start}" in
     ;;
   update)
     compose pull
+    relay start
     compose up -d
     ;;
   help|-h|--help)

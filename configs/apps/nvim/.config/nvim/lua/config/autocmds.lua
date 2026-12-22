@@ -31,12 +31,15 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Markdown's bundled ftplugin runs `formatoptions-=r`, which stops Vim from
 -- repeating the comment leader on <Enter>. Restoring it makes a quoted line
 -- (`> ...`, i.e. an Obsidian callout) continue with `> ` on every new line.
--- `-` / `*` bullets continue too; `1.` ordered lists do not, because markdown
--- defines those markers with the `f` flag (first line only).
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
   pattern = "markdown",
-  callback = function()
+  callback = function(args)
+    local bo = vim.bo[args.buf]
+    bo.expandtab = true
+    bo.tabstop = 4
+    bo.softtabstop = 4
+    bo.shiftwidth = 4
     vim.opt_local.formatoptions:append("r")
   end,
 })

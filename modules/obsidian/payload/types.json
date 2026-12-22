@@ -1,0 +1,29 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "我的评分": "number",
+    "Bangumi评分": "number",
+    "Bangumi排名": "number",
+    "年份": "number",
+    "条目ID": "number",
+    "总话数": "number",
+    "看到": "number",
+    "高分": "checkbox",
+    "私密": "checkbox",
+    "放送日": "date",
+    "收藏更新": "datetime",
+    "上次同步": "datetime",
+    "标签": "tags",
+    "Bangumi标签": "multitext",
+    "类型": "text",
+    "标题": "text",
+    "原名": "text",
+    "中文名": "text",
+    "封面": "text",
+    "平台": "text",
+    "吐槽": "text",
+    "链接": "text"
+  }
+}

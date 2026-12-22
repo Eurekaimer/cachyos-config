@@ -1,0 +1,11 @@
+[Unit]
+Description=Ani-RSS private proxy socket
+
+[Socket]
+ListenStream=%h/.local/share/anirss-proxy/relay.sock
+DirectoryMode=0700
+SocketMode=0600
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

@@ -1,2 +1,3 @@
 .config/nvim
+.config/rumdl/rumdl.toml
 .local/share/applications/neovim-markdown.desktop

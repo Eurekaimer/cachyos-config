@@ -1,0 +1,49 @@
+{
+  "snapStepMinutes": 10,
+  "progressIndicator": "pie",
+  "showTaskNotification": true,
+  "zoomLevel": 1,
+  "timelineIcon": "cross",
+  "endLabel": "All done",
+  "startHour": 8,
+  "timelineDateFormat": "YYYY-MM-DD",
+  "centerNeedle": true,
+  "plannerHeading": "Day planner",
+  "plannerHeadingLevel": 1,
+  "timelineColored": true,
+  "timelineStartColor": "#006466",
+  "timelineEndColor": "#4d194d",
+  "timestampFormat": "HH:mm",
+  "hourFormat": "H",
+  "dataviewSource": "",
+  "extendDurationUntilNext": false,
+  "defaultDurationMinutes": 30,
+  "minimalDurationMinutes": 10,
+  "showTimestampInTaskBlock": false,
+  "showUncheduledTasks": true,
+  "showUnscheduledNestedTasks": true,
+  "showNow": true,
+  "showNext": true,
+  "pluginVersion": "0.24.0",
+  "showCompletedTasks": true,
+  "showSubtasksInTaskBlocks": true,
+  "icals": [
+    {
+      "name": "",
+      "email": "",
+      "url": "",
+      "color": "#ffffff"
+    }
+  ],
+  "colorOverrides": [
+    {
+      "text": "#important",
+      "darkModeColor": "#6e3737",
+      "color": "#ffa1a1"
+    }
+  ],
+  "releaseNotes": true,
+  "taskStatusOnCreation": " ",
+  "eventFormatOnCreation": "task",
+  "sortTasksInPlanAfterEdit": true
+}
