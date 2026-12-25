@@ -1,13 +1,14 @@
 --[[--
 Adds Vim/Sioyek-style keyboard navigation to KOReader desktop.
 
-Reader Ctrl+J/K pans 30% of the screen in scroll mode and turns one page in
-page mode/PDFs. History keeps per-book letter shortcuts except reserved `f`,
-adds Ctrl+J/K list paging, and uses `f` to return to the File Browser. The
-File Manager reserves `h` for opening History while keeping its other per-item
-letter shortcuts. TOC also supports Ctrl+J/K list paging. The top reader menu
-supports j/k focus movement, h to go back, and l to select. Reader r opens the
-native custom-title editor for the current document.
+Reader j/k pans a small step; Shift+J/K, Ctrl+D/U, Ctrl+J/K and Space pan 35%
+of the screen in scroll mode and turn one page in page mode/PDFs. History
+keeps per-book letter shortcuts except reserved `f`, adds Ctrl+J/K list
+paging, and uses `f` to return to the File Browser. The File Manager reserves
+`h` for opening History while keeping its other per-item letter shortcuts.
+TOC also supports Ctrl+J/K list paging. The top reader menu supports j/k focus
+movement, h to go back, and l to select. Reader r opens the native
+custom-title editor for the current document.
 
 @module koplugin.VimKeys
 --]]--
@@ -19,13 +20,13 @@ local Event = require("ui/event")
 local InputDialog = require("ui/widget/inputdialog")
 local InfoMessage = require("ui/widget/infomessage")
 local logger = require("logger")
-local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local InputContainer = require("ui/widget/container/inputcontainer")
 local UIManager = require("ui/uimanager")
 local _ = require("gettext")
 
-local STEP_FRACTION = 0.3
+local STEP_FRACTION = 0.35
 
-local VimKeys = WidgetContainer:extend{
+local VimKeys = InputContainer:extend{
     name = "vimkeys",
     is_doc_only = false,
 }
@@ -34,13 +35,13 @@ function VimKeys:onDispatcherRegisterActions()
     Dispatcher:registerAction("scroll_step_down", {
         category = "none",
         event = "ScrollStepDown",
-        title = _("Scroll down 30% of the screen"),
+        title = _("Scroll down 35% of the screen"),
         reader = true,
     })
     Dispatcher:registerAction("scroll_step_up", {
         category = "none",
         event = "ScrollStepUp",
-        title = _("Scroll up 30% of the screen"),
+        title = _("Scroll up 35% of the screen"),
         reader = true,
     })
     Dispatcher:registerAction("edit_book_title", {
@@ -203,6 +204,11 @@ end
 function VimKeys:init()
     self:installHistoryBindings()
     if self.ui.document then
+        self.key_events = {
+            VimKeysSpaceScrollDown = { { " " } },
+            VimKeysShiftScrollDown = { { "Shift", "J" } },
+            VimKeysShiftScrollUp = { { "Shift", "K" } },
+        }
         self:installTocBindings()
         self:installReaderMenuBindings()
         self:onDispatcherRegisterActions()
@@ -387,6 +393,17 @@ end
 function VimKeys:onScrollStepDown()
     self:scrollStep(1)
     return true
+end
+function VimKeys:onVimKeysSpaceScrollDown()
+    return self:onScrollStepDown()
+end
+
+function VimKeys:onVimKeysShiftScrollDown()
+    return self:onScrollStepDown()
+end
+
+function VimKeys:onVimKeysShiftScrollUp()
+    return self:onScrollStepUp()
 end
 
 function VimKeys:onScrollStepUp()

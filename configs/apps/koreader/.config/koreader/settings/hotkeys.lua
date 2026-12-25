@@ -2,7 +2,7 @@
 return {
     ["hotkeys_fm"] = {
         ["alt_plus_d"] = {
-            ["dictionary_lookup"] = true,
+            ["key_right_page_forward"] = true,
         },
         ["alt_plus_f"] = {
             ["file_search"] = true,
@@ -17,6 +17,9 @@ return {
             ["key_right_page_forward"] = true,
         },
         ["alt_plus_k"] = {
+            ["key_right_page_back"] = true,
+        },
+        ["alt_plus_u"] = {
             ["key_right_page_back"] = true,
         },
         ["gamepad_axis_left_x_minus"] = {
@@ -83,7 +86,7 @@ return {
     },
     ["hotkeys_reader"] = {
         ["alt_plus_d"] = {
-            ["dictionary_lookup"] = true,
+            ["scroll_step_down"] = true,
         },
         ["alt_plus_f"] = {
             ["filemanager"] = true,
@@ -99,6 +102,9 @@ return {
         },
         ["alt_plus_s"] = {
             ["fulltext_search"] = true,
+        },
+        ["alt_plus_u"] = {
+            ["scroll_step_up"] = true,
         },
         ["alt_plus_w"] = {
             ["wikipedia_lookup"] = true,
