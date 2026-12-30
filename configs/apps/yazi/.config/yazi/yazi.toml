@@ -24,6 +24,12 @@ shell_offset  = [ 0, 2, 80, 3 ]
 default-browser = [
 	{ run = 'gio open %s', desc = "Open in default browser", orphan = true },
 ]
+# Media follows the system default application from mimeapps.list (mpv for
+# video/*). Pinned ahead of Yazi's preset play/open rules so a yazi update
+# cannot reroute Enter.
+default-open = [
+	{ run = 'gio open %s', desc = "Open with default application", orphan = true },
+]
 # Each PDF gets its own window; --new-window also works when no instance is
 # running. lektra lives in /usr/bin, which is on PATH for Yazi from a terminal
 # and for the Super+Y wrapper.
@@ -42,6 +48,11 @@ neovim-open = [
 
 [open]
 prepend_rules = [
+	# Media always goes through the system default application (mpv via
+	# mimeapps.list), never a preset opener.
+	{ use = "default-open", mime = "{audio,video}/*" },
+	# .ts can be TypeScript; only route transport streams by media MIME.
+	{ use = "default-open", url = "*.{mkv,mp4,webm,mov,avi,m4v,mp3,flac,wav,ogg,opus,m4a,aac,wma,ape}" },
 	# Structured config/docs go to Neovim by extension. This also has to beat the
 	# MIME rules, since libmagic sniffs TOML/JSON that mention markup in comments
 	# or values as text/html (system browser), and plain JSON as application/json
