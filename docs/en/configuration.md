@@ -81,6 +81,12 @@ it is committed:
   and `profiles.ini` is reduced to one default profile. The raw profile,
   password store, extension data and browsing records are never staged or
   versioned.
+- Restore Vimium manually. Install [Vimium](https://addons.mozilla.org/firefox/addon/vimium-ff/)
+  in Zen, then open `about:addons` → Extensions → Vimium → Preferences.
+  Paste the contents of [zen-vimium.txt](../../configs/apps/zen/zen-vimium.txt)
+  into **Custom key mappings** and save. On a regular web page, try `j`/`k`
+  to scroll and `Ctrl+d`/`Ctrl+u` to move half a page. Update the file by hand
+  when changing bindings; capture and restore skip extension storage.
 
 Restore this layer with:
 

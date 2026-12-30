@@ -69,6 +69,11 @@ niri 的 `environment{}` 只作用于它自己 spawn 的进程，而启动器经
   白名单键：书签、历史、Cookie、登录信息、同步 ID、遥测标识与会话状态不入库；
   `profiles.ini` 归一为单个默认档案。原始 profile、密码库、扩展数据和浏览记录
   既不会进入临时暂存区，也不会入库。
+- Vimium 键位需手动恢复。在 Zen 安装 [Vimium](https://addons.mozilla.org/firefox/addon/vimium-ff/)，
+  打开 `about:addons` → 扩展 → Vimium → 首选项，将
+  [zen-vimium.txt](../../configs/apps/zen/zen-vimium.txt) 的内容粘贴到
+  **Custom key mappings** 并保存。在普通网页用 `j`/`k` 滚动、`Ctrl+d`/`Ctrl+u`
+  翻半页。采集和恢复脚本不读写扩展存储，改键后请手动更新该文件。
 
 用户层恢复入口：
 
