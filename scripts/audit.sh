@@ -98,6 +98,13 @@ fi
 # configs/home/ tree was a second copy of the same bytes and must not return.
 [[ ! -e "$REPO_ROOT/configs/home" ]] || fail "configs/home must not exist; configs/apps/ is the only copy"
 
+log "Checking pinned media defaults"
+mimeapps="$REPO_ROOT/configs/apps/mimeapps/.config/mimeapps.list"
+for mime in video/x-matroska video/mkv audio/flac audio/mpeg; do
+    grep -qx -- "$mime=mpv.desktop" "$mimeapps" \
+        || fail "mimeapps.list must pin $mime to mpv.desktop"
+done
+
 log "Checking forbidden private/runtime paths"
 for forbidden in .ssh .gnupg .aws .kube google-chrome mozilla NetworkManager/system-connections com.rsplwe.bili-live-hime; do
     forbidden_path=$(find "$REPO_ROOT/configs" -path "*/$forbidden*" -print -quit || true)
