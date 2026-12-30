@@ -123,6 +123,11 @@ grep -c lxgw <(fc-list :family)   # >0 = LXGW 字体就位（候选框样式依�
    `default-browser` opener 走 `gio open`，跟随这套系统默认值而不是写死浏览器
    路径；`campus-login` 也只在 `zen.desktop` + `zen-browser` 都存在时才启动
    独立直连实例，否则报错退出
+8. 音视频默认程序自检：`xdg-mime query default video/x-matroska`、`video/mkv`、
+   `audio/flac`、`audio/mpeg` 都输出 `mpv.desktop`。入库的 `mimeapps.list`
+   固定了 mpv 支持的全部 `audio/*` 与 `video/*`，`yazi.toml` 的
+   `{audio,video}/*` 规则走 `gio open`；Tern 更新时 `tern register` 刷新的
+   用户 `mimeinfo.cache` 无法覆盖用户级 `[Default Applications]`
 
 ## 5. 排错决策树
 

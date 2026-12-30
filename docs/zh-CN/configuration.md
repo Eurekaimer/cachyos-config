@@ -94,6 +94,13 @@ XHTML 和 HTTP(S) 指向 `zen.desktop`；这是 MIME 查询解析到的桌面条
 软件包是 `zen-browser-bin`。以后更换默认浏览器不需要改 Yazi。同文件中的
 `x-scheme-handler/chrome` 是协议处理注册，不是 Chrome 安装依赖。
 
+`prepend_rules` 同时把 `{audio,video}/*` 和常见音视频扩展名交给 `default-open`
+（同样执行 `gio open %s`），入库的 `mimeapps.list` 将 mpv 支持的全部音频和
+视频 MIME 指向 `mpv.desktop`。Tern 的 `tern register` 只重写自己的
+`~/.local/share/applications/so.stencil.tern.open.desktop` 并刷新
+`mimeinfo.cache`，不会改动 `mimeapps.list` 的 `[Default Applications]`，
+所以 Tern 更新后 mkv 和音频文件仍由 mpv 打开。
+
 ### Neovim 题图与 LSP
 
 在 Kitty 中，Markdown 预览把 image.nvim 的 `from_url` 绑定到现有

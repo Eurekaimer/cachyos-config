@@ -110,6 +110,14 @@ installed package is `zen-browser-bin`. Changing the default browser later needs
 no Yazi edit. `x-scheme-handler/chrome` in the same file is a protocol handler
 registration, not a Chrome installation dependency.
 
+`prepend_rules` also sends `{audio,video}/*` and common media extensions to the
+`default-open` opener (`gio open %s`), while the captured `mimeapps.list` points
+every audio and video MIME type mpv declares at `mpv.desktop`. Tern's
+`tern register` rewrites only its own
+`~/.local/share/applications/so.stencil.tern.open.desktop` and refreshes
+`mimeinfo.cache`; it never edits the user's `[Default Applications]`, so mkv and
+audio files still open in mpv after a Tern update.
+
 ### Neovim Markdown images and LSP
 
 In Kitty, the Markdown preview binds image.nvim's `from_url` to the existing
